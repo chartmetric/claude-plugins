@@ -108,7 +108,10 @@ capabilities: {"mcp": {"servers": [{"server": "Slack", "tools": ["slack_read_cha
 ```
 
 Refresh finds threads whose first line is the header, reads Casper's replies (last
-message, PR links, and `PR #N (org/repo) was merged` lines → Done). Save a memory note
+message, PR links, and `PR #N (org/repo) was merged` lines → Done). What Refresh finds
+is saved only in that viewer's browser, so it is a preview, not the record: as soon as a
+task has a thread or a PR, write them into `TASKS` and rebuild, or every other viewer
+sees that task as Ready or Blocked. Save a memory note
 with the plan path, tracker build script and artifact URL. Commit plan + tracker to the
 reference branch and push.
 

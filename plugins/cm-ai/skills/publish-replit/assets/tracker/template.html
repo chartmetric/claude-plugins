@@ -184,7 +184,8 @@ const LABEL = { done: "Done", review: "Built · in review", running: "Casper wor
 const FILTER_NAME = { all: "All", ready: "Ready", running: "Working", review: "In review", blocked: "Blocked", done: "Done" };
 const SLACK_SERVER = "Slack", CHANNEL = DATA.channel, SINCE = DATA.since, KEY = DATA.key, ORG = DATA.org;
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const HEADER_RE = new RegExp("Message TS: (\\d+\\.\\d+)\\s*\\n\\s*" + esc(DATA.header) + " \\| Task (\\w+)");
+/* The Slack connector quotes message text ("> " on each line); accept the header with or without it. */
+const HEADER_RE = new RegExp("Message TS: (\\d+\\.\\d+)\\s*\\n[\\s>]*" + esc(DATA.header) + " \\| Task (\\w+)");
 const byId = Object.fromEntries(DATA.tasks.map(t => [t.id, t]));
 const el = (tag, props = {}, kids = []) => {
   const n = document.createElement(tag);
@@ -397,7 +398,7 @@ function parseChannel(text) {
   parts.forEach(body => {
     const m = body.match(HEADER_RE);
     if (!m || !byId[m[2]]) return;
-    const r = body.match(/^Thread: (\d+) repl/m);
+    const r = body.match(/^[>\s]*Thread: (\d+) repl/m);
     const cur = found[m[2]];
     if (!cur || Number(m[1]) > Number(cur.ts)) found[m[2]] = { ts: m[1], replies: r ? Number(r[1]) : 0 };
   });
@@ -407,7 +408,7 @@ const clean = s => s.replace(/<[^|>]+\|([^>]+)>/g, "$1").replace(/<(https?:[^>]+
 function parseThread(text, task, otherPrs) {
   const replies = text.split(/^--- Reply \d+ of \d+ ---[ \t]*$/m).slice(1).map(r => ({
     from: (r.match(/^From: (.+)$/m) || [])[1] || "", time: (r.match(/^Time: (.+)$/m) || [])[1] || "",
-    body: r.replace(/^[\s\S]*?Message TS: \S+\n/, ""),
+    body: r.replace(/^[\s\S]*?Message TS: \S+\n/, "").replace(/^> ?/gm, ""),
   })).filter(r => /^Casper\b/.test(r.from));
   const out = { replies: null, lastTime: null, snippet: null, pr: null, merged: null };
   const real = replies.filter(r => r.body.trim().length > 80 && !/^This earlier pause/.test(r.body.trim()));
@@ -458,7 +459,8 @@ async function refresh() {
       if (m && !found[t.id]) found[t.id] = { ts: m[1] + "." + m[2], replies: null };
     });
     const otherPrsFor = id => new Set(DATA.tasks.filter(t => t.id !== id && t.pr).map(t => t.pr.label));
-    const ids = Object.keys(found), next = { fetchedAt: Date.now(), tasks: {} };
+    /* Start from what was saved: a thread this check cannot see keeps its last status, and nothing moves backwards. */
+    const ids = Object.keys(found), next = { fetchedAt: Date.now(), tasks: Object.assign({}, live.tasks) };
     let failed = 0;
     for (let i = 0; i < ids.length; i += 4) {
       await Promise.all(ids.slice(i, i + 4).map(async id => {
@@ -466,7 +468,10 @@ async function refresh() {
         try {
           const txt = textOf(await slack(mcp, "slack_read_thread", { channel_id: CHANNEL, message_ts: f.ts, limit: 200 }));
           const total = txt.match(/=== THREAD REPLIES \((\d+) total\)/);
-          next.tasks[id] = Object.assign(base, parseThread(txt, byId[id], otherPrsFor(id)), { replies: total ? Number(total[1]) : f.replies });
+          const got = parseThread(txt, byId[id], otherPrsFor(id)), prev = live.tasks[id] || {};
+          if (!got.merged && prev.merged) got.merged = prev.merged;
+          if (!got.pr && prev.pr) got.pr = prev.pr;
+          next.tasks[id] = Object.assign(base, got, { replies: total ? Number(total[1]) : f.replies });
         } catch (e) { failed++; next.tasks[id] = Object.assign({}, live.tasks[id] || {}, base); }
       }));
     }
