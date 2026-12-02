@@ -157,3 +157,4 @@ claude plugin update cm-ai@chartmetric-tools
 - Never embed secrets/tokens; read them from env vars and say which ones are needed.
 - Write the `description` frontmatter carefully — it's the trigger. Say what the skill does AND when to use it.
 - If the skill can post to Slack / create tasks / edit PRs, make it show a draft or confirm before the outward action.
+
