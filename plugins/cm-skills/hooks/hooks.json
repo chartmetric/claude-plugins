@@ -1,5 +1,5 @@
 {
-  "description": "Force PR reviews/approvals/merges through the Maestro chartmetric-claude GitHub App instead of the caller's personal gh identity.",
+  "description": "Force PR reviews/approvals/merges on chartmetric-org repos through the Maestro chartmetric-claude GitHub App instead of the caller's personal gh identity.",
   "hooks": {
     "PreToolUse": [
       {
