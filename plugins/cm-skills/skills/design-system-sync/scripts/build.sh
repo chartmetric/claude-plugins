@@ -1,6 +1,7 @@
 #!/bin/bash
 # Repo -> Claude Design: build the files a Design System artifact holds from a chartmetric-design-system checkout.
-# usage: REPO=<clean design-system clone> WEBAPP=<chartmetric-web-app checkout> OUT=<dir> bash build.sh
+# usage: REPO=<clean design-system clone> WEBAPP=<chartmetric-web-app checkout> OUT=<dir> [REF=<branch>] bash build.sh
+# REF names the branch the clone is at (default main); it labels tokens.json and the build log.
 # Needs FONT_AWESOME_TOKEN in the environment (Pro icon packages). Never runs in the user's own checkout:
 # pass a fresh clone, because `npm ci` replaces node_modules.
 # Writes under $OUT/project: tokens.json, components/bundle.js, components/bundle.css, components/index.d.ts,
@@ -8,6 +9,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 : "${REPO:?}" "${WEBAPP:?}" "${OUT:?}" "${FONT_AWESOME_TOKEN:?FONT_AWESOME_TOKEN is required for the Pro icon packages}"
+REF="${REF:-main}"
 INTER=4.1.1   # inter-ui on npm; pinned, bump deliberately
 
 cd "$REPO"
@@ -17,7 +19,7 @@ SHA=$(git rev-parse --short HEAD)
 mkdir -p "$OUT/project/components/lib" "$OUT/project/fonts" "$OUT/project/licenses"
 
 # tokens.json from the CSS custom properties
-python3 "$HERE/tokens.py" styles/index.css "$OUT/project/tokens.json" "main@$SHA"
+python3 "$HERE/tokens.py" styles/index.css "$OUT/project/tokens.json" "$REF@$SHA"
 
 # one IIFE bundle assigning window.Chartmetric (React from the page's globals)
 { for d in src/components/*/; do echo "export * from './dist/components/$(basename "$d")/index.js';"; done
@@ -52,4 +54,4 @@ curl -sfL -o "$OUT/project/fonts/InterVariable.woff2" "$B/variable/InterVariable
 curl -sfL -o "$OUT/project/fonts/InterVariable-Italic.woff2" "$B/variable/InterVariable-Italic.woff2"
 curl -sfL -o "$OUT/project/licenses/Inter-OFL.txt" "$B/LICENSE.txt"
 
-echo "built main@$SHA into $OUT/project"
+echo "built $REF@$SHA into $OUT/project"
