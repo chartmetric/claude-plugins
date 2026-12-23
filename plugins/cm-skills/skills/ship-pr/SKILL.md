@@ -74,33 +74,38 @@ Priority order:
 
 ### 5. Asana task link
 
-One task per piece of work, not one per PR. Priority order:
+One task per piece of work, not one per PR. First group the PRs by piece of work: a stack is one
+piece, and so are PRs for the same work in several repos. PRs with different owners, or that belong
+to different features, are separate pieces. Then, for each piece, stop at the first that applies:
 
-1. An Asana task already linked in the session, the thread or the PR body → use it.
-2. **Stacked PRs share one task.** Check each PR's base branch:
+1. **It needs no task** (see "PRs that need no task" in `asana-task`'s rules) → skip this step and
+   say so.
+2. **It is a revert** → link the original PR's task, comment there that the work was reverted, and
+   change nothing else on it.
+3. **A PR in the piece already links a task** → use that task for the whole piece. For a stack, look at
+   the PR below, which may have merged already:
 
    ```bash
    BASE=$(gh pr view <num> --repo <repo> --json baseRefName -q .baseRefName)
    gh pr list --repo <repo> --head "$BASE" --state all --json number,state,body
    ```
 
-   If the base is another PR's branch, reuse the Asana link in that PR's body. If that PR has no
-   link yet, handle it first. A PR whose lower PR already merged shows the default branch as its
-   base, so also check whether its body says it is part of a stack. PRs for the same work in several repos share one task too. Use a
-   separate task only when the PRs have different owners or belong to different features.
-3. A PR that needs no task (see "PRs that need no task" in `asana-task`'s rules) → skip this step
-   and say so. A revert reuses the original PR's task.
-4. Otherwise, run the `asana-task` skill once for the whole piece of work, with every PR URL and the
-   Slack thread URL from step 4 if there is one. Tell it to skip its own PR-body patch (the
-   injection below covers it). It creates the task under its Roadmap feature, fills the fields, and
-   drafts a reply in the thread for the user to send. The assignee is the user, who wrote the code.
+   Once the lower PR has merged, the base is the default branch, so also check whether the PR's body
+   says it is part of a stack.
+4. **The session or thread mentions a task** → use it only if it is for this same work. Read it first:
+   a thread can mention several tasks.
+5. **Otherwise** → create one.
 
-New or existing, the task ends up `In Review` once its PR is open, unless it is already Done or the
-PR is a revert:
-`asana-task` sets this from the "Status" section of its rules. For a task that already existed,
-ask it for that status change.
+For 3 to 5, run the `asana-task` skill once per piece, with every PR URL in it, the task if you found
+one, and the Slack thread URL from "4. Slack thread link" if there is one. It creates the task, or brings the existing
+one up to date (parent, board, blank fields, status), and drafts a reply in the thread for the user to
+send. Tell it to skip its own PR-body patch, because the injection below covers it. The assignee is the
+user, who wrote the code.
 
-Then inject into **every** PR body's `### Notes` section (REST PATCH, preserve everything else):
+The task ends up `In Review` once its PR is open, unless it is already Done or the PR is a revert.
+
+Then inject the piece's own task into each of its PR bodies, under `### Notes` (REST PATCH, preserve
+everything else). A body that already links a task keeps its link:
 
 ```
 Asana: [<exact task name>](<task permalink_url>)
