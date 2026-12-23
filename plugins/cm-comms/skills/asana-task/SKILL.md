@@ -46,7 +46,7 @@ Take these from the message, the args and the session:
 | Field | Value |
 |---|---|
 | Assignee | `assignee=` when given. Otherwise `me` if the user is writing the code (session work, or their PR), and blank if they are only asking for a task |
-| Planner | The person who asked: the Slack thread's or issue's requester, looked up by name in Asana, or `me` if it was the user. Not found: leave blank and say so |
+| Planner | The person who asked: the Slack thread's or issue's requester, looked up by name in Asana, or `me` if it was the user. Not found, or several matches: leave blank and say so |
 | Followers | `me` |
 
 `Planner` takes a list with a user ID, so look yours up once with
@@ -57,7 +57,8 @@ Take these from the message, the args and the session:
 1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
    task: update it as the rules say, then go to step 6.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
-3. **Pick the board** from the feature's initiative.
+3. **Pick the board** from the initiative the work belongs to, even when the task is parked under
+   `Feature: Miscellaneous`.
 4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open or this is part of shipping it.
 5. **Create,** in the rules' order of calls:

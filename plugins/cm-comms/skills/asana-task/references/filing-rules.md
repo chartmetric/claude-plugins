@@ -46,7 +46,8 @@ for the same piece of work**, one this work would finish. Read a candidate befor
      reply link. Given a reply link, take the number from its `thread_ts`, not its own `p…`.
      Search the `Slack URL` field (`1206132751421626`) with a `contains` filter, once for each
      form: `p1776461959149649`, then `1776461959.149649`. **Leave out `thread_ts=`:** with it,
-     Asana returns unrelated tasks. Check that a result's stored link really holds the number.
+     Asana returns unrelated tasks. Check that a result's stored link holds the same channel and
+     number.
      Some boards have no `Slack URL` field, so also search task text for both.
    - GitHub issue: search task text for its URL.
 2. **Same work, another PR.** These share one task, unless owner or feature differs:
@@ -84,12 +85,13 @@ A task goes directly under its feature, even where older tasks are nested deeper
 
 **Bugs and upkeep.** Use the first row that matches. An open feature is about something when its
 title or description covers it; sharing a product area isn't enough. Flow and Casper are being
-actively built, so their bugs always use the first two rows, under their own initiative.
+actively built, so their bugs never use the last row.
 
 | The bug or upkeep | Goes under |
 |---|---|
 | Is in something an open feature is building or changing, and is major: it breaks the feature, gives wrong or missing results, or blocks a release | That feature |
 | Same, but minor: cosmetic, or the feature still does its job | That initiative's `Small bugs & polish` feature |
+| Is major, in Flow or Casper, and no open feature is about it | A new feature for that area under that initiative |
 | Is in something that has been live a long time, and no open feature is about it. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if some initiative covers that part of the product |
 
 **Everything else:**
@@ -107,13 +109,16 @@ actively built, so their bugs always use the first two rows, under their own ini
   always-on agent that stops running is about always-on agents.
 - **Two features still fit equally well:** file under the best guess, then ask one question.
 - **The feature a row names doesn't exist:** file under `Feature: Miscellaneous` for now and
-  propose the feature. Once someone confirms, create it and move the task. For a minor bug,
-  propose it under the bug's own initiative.
+  propose the feature. Once someone confirms, create it and move the task. For the rows that name
+  the bug's own initiative, propose it there.
 - **The requester named a feature that looks wrong:** file under the better fit and say why.
 - **The work belongs to an initiative but sits under `Feature: Miscellaneous` for now:** its
   board and `Initiative` are still those of the initiative it belongs to.
 
 ## Pick the board
+
+Use the initiative the work belongs to. That is usually the feature's initiative, but not when the
+task is only parked under `Feature: Miscellaneous`.
 
 | Initiative | Initiative ID | Board | Board ID |
 |---|---|---|---|
