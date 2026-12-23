@@ -82,8 +82,10 @@ to different features, are separate pieces. Then, for each piece, stop at the fi
    say so.
 2. **It is a revert** → link the original PR's task, comment there that the work was reverted, and
    change nothing else on it.
-3. **A PR in the piece already links a task** → use that task for the whole piece. For a stack, look at
-   the PR below, which may have merged already:
+3. **A PR in the piece already links a task** → read the task. If it is for this same work, use it for
+   the whole piece. If the PRs link different tasks and reading them doesn't settle it, leave every
+   link and task as it is, carry on shipping, and ask the user which one is right. For a stack, look
+   at the PR below, which may have merged already:
 
    ```bash
    BASE=$(gh pr view <num> --repo <repo> --json baseRefName -q .baseRefName)
