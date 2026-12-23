@@ -176,9 +176,17 @@ used: set `Planner`.
 
 If a later call fails, retry that call. Never create the task again.
 
-**A board without one of the standard fields:** set the ones it has, and ask in the reply
-whether to add the missing one. With no `Slack URL` field, the thread link in the description is
-enough.
+**A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
+`Slack URL`. Before filing, read the board's fields. If any of the four is missing:
+
+1. File the task with the fields the board has. Keep the thread link in the description.
+2. **Always ask permission to add the missing ones,** naming the board and the fields: "Security &
+   reliability improvements has no Planner or Slack URL field. Can I add them?"
+3. After a yes, add the existing shared fields to the board by the IDs above, then fill them in on
+   the task. Never create a new field with the same name. If you can't add them, say so and ask the
+   person to add them.
+
+Never add a field to a board without that yes. No answer means the board stays as it is.
 
 ## Status
 
@@ -256,7 +264,9 @@ stays where it is. If several apply, ask the first and mention the rest:
 
 1. two features fit equally well
 2. a new feature is needed, including a "v2"
-3. the board lacks standard fields: name them all in one question
+
+Missing board fields are separate: always ask permission to add them (see "Fields"), even next to
+one of these questions.
 
 Creating a feature is the exception: always confirm it first.
 

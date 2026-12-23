@@ -67,7 +67,9 @@ Take these from the message, the args and the session:
    - `mcp__claude_ai_Asana__update_tasks` with `add_projects` (board and section).
    - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
-7. **Report,** then ask the one question the rules call for, if any.
+7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
+   fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
+   with `add_custom_fields`, then fill them in on the task.
 
 **Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
 says, blank assignee and Planner included, and stop.
