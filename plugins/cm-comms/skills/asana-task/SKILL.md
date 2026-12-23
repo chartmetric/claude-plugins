@@ -129,10 +129,11 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
   which task it already points at and move on.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
-- **Patching an existing PR does not populate the Github PR section.** The integration scans
-  the body only on `pull_request.opened`; a later edit, a comment carrying the URL, and a
-  close/reopen all fail to re-trigger it (verified on PR #7164, 2026-08-06). So after
-  patching, tell the user the section needs a manual "Add GitHub pull request" in Asana.
+- **After patching, check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
+  workflow that also runs when a PR body is edited, and it takes about half a minute. Read the
+  task's attachments (`mcp__claude_ai_Asana__get_attachments`). If the PR isn't there, because the
+  repo has no such workflow (`claude-plugins`, for example), tell the user to use "Add GitHub pull
+  request" in Asana.
 - **Exactly one `app.asana.com` URL in the PR body.** The integration attaches the PR to every
   task URL it finds, so listing follow-up tasks under "Relevant Links → Other" silently links
   the PR to work it does not implement. With N tasks, each PR gets only the task it implements.
@@ -175,7 +176,7 @@ in `melodi-worker`, so "AI: Flow weekly digest has no TikTok video-level data". 
 → "BE: Fix 500 on YouTube/TikTok artist audience stats": no `hotfix(sns):`, no PR number. Upkeep of
 something long live, and no maintenance feature exists for it, so it goes under
 `Feature: Miscellaneous`, on the Miscellaneous board, `In Review`, assignee = me. Patches the PR
-body, says the Github PR section needs a manual attach, and asks whether to create a maintenance
+body, checks that the PR was attached, and asks whether to create a maintenance
 feature.
 
 > `/asana-task Settings tab for the Casper console` (session in `casper`, no PR yet)
