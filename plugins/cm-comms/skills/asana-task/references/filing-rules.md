@@ -64,6 +64,9 @@ for the same piece of work**, one this work would finish. Read a candidate befor
    - Open match: comment the new case on it.
    - Completed match: a regression. Create a new task and link the old one.
 
+**Several candidates, and reading them doesn't settle which is this work's:** update none, leave any
+links as they are, ship the PR, and ask which one is right.
+
 **On a match**, use that task and create nothing. Then:
 
 - It has no parent: put it under the right feature. Keep a parent it already has.
@@ -90,7 +93,7 @@ actively built, so their bugs never use the last row.
 | The bug or upkeep | Goes under |
 |---|---|
 | Is in something an open feature is building or changing, and is major: it breaks the feature, gives wrong or missing results, or blocks a release | That feature |
-| Same, but minor: cosmetic, or the feature still does its job | That initiative's `Small bugs & polish` feature |
+| Is minor: cosmetic, or the thing still does its job. It is in something an open feature is building or changing, or anywhere in Flow or Casper | That initiative's `Small bugs & polish` feature |
 | Is major, in Flow or Casper, and no open feature is about it | A new feature for that area under that initiative |
 | Is in something that has been live a long time, and no open feature is about it. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if some initiative covers that part of the product |
 
@@ -194,7 +197,7 @@ Never add a field to a board without that yes. No answer means the board stays a
 |---|---|---|---|
 | Someone asks for a task | Todo | `1221080295964474` | Backlog |
 | Someone, or Casper, starts coding | In progress | `1221080295964475` | In progress |
-| The PR is open, or opens in this same step | In Review | `1221080295964476` | Being reviewed |
+| The PR is open | In Review | `1221080295964476` | Being reviewed |
 
 - Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
   In progress. No match: leave the section alone.
@@ -266,7 +269,8 @@ stays where it is. If several apply, ask the first and mention the rest:
 2. a new feature is needed, including a "v2"
 
 Missing board fields are separate: always ask permission to add them (see "Fields"), even next to
-one of these questions.
+one of these questions. Number the two, and say what a plain yes means: `Reply "yes" for both, or
+say which one.`
 
 Creating a feature is the exception: always confirm it first.
 

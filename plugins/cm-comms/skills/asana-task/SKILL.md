@@ -60,7 +60,7 @@ Take these from the message, the args and the session:
 3. **Pick the board** from the initiative the work belongs to, even when the task is parked under
    `Feature: Miscellaneous`.
 4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
-   task before the PR, `In Review` when the PR is open or this is part of shipping it.
+   task before the PR, `In Review` when the PR is open.
 5. **Create,** in the rules' order of calls:
    - `mcp__claude_ai_Asana__create_tasks` with `parent`, `name`, `html_notes`, `assignee` and
      `followers`. Leave out `default_project` and `project_id`.
