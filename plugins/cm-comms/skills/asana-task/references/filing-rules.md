@@ -55,8 +55,8 @@ for the same piece of work**, one this work would finish. Read a candidate befor
    - PRs for the same work in several repos
    - a revert: use the original PR's task. Comment that the work was reverted, leave its status
      alone, and say so in the reply. If the original has no task, file none.
-3. **Same work under the feature.** Once the feature is picked, read its open tasks. If one
-   covers this work, comment the new case or PR on it.
+3. **Same work under the feature.** Once the feature is picked, read its open tasks, including
+   those nested under a grouping task. If one covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
    one cause. Go through Flow Product's tasks, open or completed in the last 90 days. Titles
    rarely name the cause, so read the likely ones' descriptions and comments.
@@ -77,11 +77,14 @@ initiative's tasks, walk initiative → features → tasks.
 
 Read Roadmap (`1221039028131165`) live every time: its top-level tasks are the initiatives, and
 their subtasks are the features. Never use a saved list. Skip completed features and
-`Initiative: Security phase 1`, which is an incident tracker.
+`Initiative: Security phase 1`, which is an incident tracker. A list of subtasks doesn't show which
+are completed, so open the feature or task you are about to use and check.
 
 A task goes directly under its feature, even where older tasks are nested deeper.
 
-**Bugs and upkeep.** Use the first row that matches:
+**Bugs and upkeep.** Use the first row that matches. An open feature is about something when its
+title or description covers it; sharing a product area isn't enough. Flow and Casper are being
+actively built, so their bugs always use the first two rows, under their own initiative.
 
 | The bug or upkeep | Goes under |
 |---|---|
@@ -130,7 +133,7 @@ task on Unified CM Tasks: it is being retired.
 | Field | ID | Value |
 |---|---|---|
 | Assignee | built in | Whoever writes the code. When Casper writes it, the person who asked. Blank when someone only asks for a task, or when nobody asked |
-| Planner (people) | `1206124268189011` | The person who asked: a list with their Asana user ID. Blank when nobody asked |
+| Planner (people) | `1206124268189011` | The person who asked: a list with their Asana user ID. An engineer who starts the work themselves is the person who asked. Blank when nobody asked |
 | Initiative (reference) | `1221435174652801` | A list with the initiative's ID, e.g. `["1220752144165944"]`. Never a feature's ID |
 | Status (one option) | `1221080248827359` | See "Status" |
 | Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
@@ -185,6 +188,8 @@ enough.
 - A task that already exists moves forward with the work. When coding starts, move it to
   In progress unless it is already In Review or Done, and fill `Planner` and assignee if blank.
   When the PR opens, move it to In Review unless it is Done or the PR is a revert.
+- A task on no initiative board (only on Unified, for example) has no `Status` field. Add it to the
+  right board first, as "Already filed?" says.
 - "Done" means the task is completed in Asana, or its Status is Done (`1221080295964477`).
 - If coding starts and there is no task, don't create one yet. It is created when the PR is
   about to open, so abandoned work leaves no task behind. If someone asks for a task now, create it.
