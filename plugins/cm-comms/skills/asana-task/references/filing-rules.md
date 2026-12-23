@@ -20,7 +20,8 @@ also sits on one working board.
 - **Task:** a subtask of a feature, on one working board. The usual case.
 - **Feature:** a subtask of an existing initiative, titled `Feature: …`, also added to that
   initiative's board. Anyone may ask. First check for the same scope under this initiative and
-  the others, then confirm once, naming the initiative and the closest existing feature.
+  the others, then confirm once, naming the initiative and the closest existing feature. A clear
+  yes to that question, in any earlier reply, is the confirmation: don't ask again.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
   Create nothing.
 
@@ -29,27 +30,36 @@ feature, or of any task that already exists: images in it are lost. Add a commen
 
 ## Already filed?
 
-One task per piece of work. Check in this order and stop at the first match.
+One task per piece of work. Check in this order and stop at the first match. **A match is a task
+for the same piece of work**, one this work would finish. Read a candidate before accepting it:
+
+- A shared thread or issue is only a lead. One thread can hold several pieces of work, each with
+  its own task.
+- A broad task that groups others, such as "Migrate the web app to the design system", is not a
+  match for one piece of it.
 
 1. **Same PR, thread or issue.** Search every board, Unified CM Tasks included, open and
    completed.
    - PR: use the `app.asana.com` task link in its body. Otherwise search task text for the PR URL.
-   - Slack thread: search the `Slack URL` field (`1206132751421626`) with a custom-field filter
-     (`contains`), once for each form people save: the root message's `p<digits>`, and a reply
-     link's `thread_ts=<seconds>.<micros>`. They are the same number: `p1776461959149649` is
-     `thread_ts=1776461959.149649`. Given a reply link, use its `thread_ts`, not its own `p…`.
-     Some boards have no `Slack URL` field, so also search task text for both forms.
+   - Slack thread: people save either the root message's link or a reply's link, and both carry
+     the root's number: `p1776461959149649` in a root link, `thread_ts=1776461959.149649` in a
+     reply link. Given a reply link, take the number from its `thread_ts`, not its own `p…`.
+     Search the `Slack URL` field (`1206132751421626`) with a `contains` filter, once for each
+     form: `p1776461959149649`, then `1776461959.149649`. **Leave out `thread_ts=`:** with it,
+     Asana returns unrelated tasks. Check that a result's stored link really holds the number.
+     Some boards have no `Slack URL` field, so also search task text for both.
    - GitHub issue: search task text for its URL.
 2. **Same work, another PR.** These share one task, unless owner or feature differs:
-   - a stack: if the PR's base branch is another open PR's branch, use the link in that PR's body
+   - a stack: if the PR's base branch is another PR's branch, or its body says it is part of a
+     stack, use the link in the PR below it. That PR may have merged already
    - PRs for the same work in several repos
    - a revert: use the original PR's task. Comment that the work was reverted, leave its status
      alone, and say so in the reply. If the original has no task, file none.
 3. **Same work under the feature.** Once the feature is picked, read its open tasks. If one
    covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
-   one cause. Compare causes, not symptoms, with Flow Product's tasks: open, or completed in the
-   last 90 days.
+   one cause. Go through Flow Product's tasks, open or completed in the last 90 days. Titles
+   rarely name the cause, so read the likely ones' descriptions and comments.
    - Open match: comment the new case on it.
    - Completed match: a regression. Create a new task and link the old one.
 
@@ -58,7 +68,7 @@ One task per piece of work. Check in this order and stop at the first match.
 - It has no parent: put it under the right feature. Keep a parent it already has.
 - It isn't on an initiative's board: add it to the right one. Leave it on its current boards.
 - Fill `Initiative`, `Planner`, `Slack URL` and assignee only where blank. Never replace a value.
-- It is completed: reopen it only if this work is a regression of it. Otherwise just link it.
+- It is Done: reopen it only if this work is a regression of it. Otherwise just link it.
 
 A search filter on `Initiative` is silently ignored and returns unrelated tasks. To find an
 initiative's tasks, walk initiative → features → tasks.
@@ -69,32 +79,36 @@ Read Roadmap (`1221039028131165`) live every time: its top-level tasks are the i
 their subtasks are the features. Never use a saved list. Skip completed features and
 `Initiative: Security phase 1`, which is an incident tracker.
 
-**Bugs.** Use the first row that matches:
+A task goes directly under its feature, even where older tasks are nested deeper.
 
-| The bug | Goes under |
+**Bugs and upkeep.** Use the first row that matches:
+
+| The bug or upkeep | Goes under |
 |---|---|
 | Is in something an open feature is building or changing, and is major: it breaks the feature, gives wrong or missing results, or blocks a release | That feature |
 | Same, but minor: cosmetic, or the feature still does its job | That initiative's `Small bugs & polish` feature |
-| Is in something that has been live a long time, and no open feature is about it | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish` |
+| Is in something that has been live a long time, and no open feature is about it. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if some initiative covers that part of the product |
 
 **Everything else:**
 
 | Situation | What to do |
 |---|---|
 | One feature clearly fits | File there |
-| Two features could fit | File under the best guess, then ask one question |
 | It rebuilds something that exists | File under the current feature, then propose a "v2" feature |
 | Nothing fits | File under `Feature: Miscellaneous` (`1221311803567547`) and say so |
 
 **For both:**
 
+- **Choose by what is wrong or changing, not by where it was noticed.** Flow having no TikTok
+  video data is about answer quality, even when it was noticed in a scheduled digest. An
+  always-on agent that stops running is about always-on agents.
+- **Two features still fit equally well:** file under the best guess, then ask one question.
 - **The feature a row names doesn't exist:** file under `Feature: Miscellaneous` for now and
   propose the feature. Once someone confirms, create it and move the task. For a minor bug,
   propose it under the bug's own initiative.
 - **The requester named a feature that looks wrong:** file under the better fit and say why.
 - **The work belongs to an initiative but sits under `Feature: Miscellaneous` for now:** its
-  board and `Initiative` are still those of the initiative it belongs to. Use Miscellaneous for
-  both only when the work belongs to no initiative.
+  board and `Initiative` are still those of the initiative it belongs to.
 
 ## Pick the board
 
@@ -115,8 +129,8 @@ task on Unified CM Tasks: it is being retired.
 
 | Field | ID | Value |
 |---|---|---|
-| Assignee | built in | Whoever writes the code. When Casper writes it, the person who asked. Blank when someone only asks for a task |
-| Planner (people) | `1206124268189011` | The person who asked |
+| Assignee | built in | Whoever writes the code. When Casper writes it, the person who asked. Blank when someone only asks for a task, or when nobody asked |
+| Planner (people) | `1206124268189011` | The person who asked: a list with their Asana user ID. Blank when nobody asked |
 | Initiative (reference) | `1221435174652801` | A list with the initiative's ID, e.g. `["1220752144165944"]`. Never a feature's ID |
 | Status (one option) | `1221080248827359` | See "Status" |
 | Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
@@ -164,21 +178,22 @@ enough.
 |---|---|---|---|
 | Someone asks for a task | Todo | `1221080295964474` | Backlog |
 | Someone, or Casper, starts coding | In progress | `1221080295964475` | In progress |
-| The PR is open | In Review | `1221080295964476` | Being reviewed |
+| The PR is open, or opens in this same step | In Review | `1221080295964476` | Being reviewed |
 
 - Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
   In progress. No match: leave the section alone.
 - A task that already exists moves forward with the work. When coding starts, move it to
-  In progress unless it is already In Review or Done. When the PR opens, move it to In Review
-  unless it is Done.
+  In progress unless it is already In Review or Done, and fill `Planner` and assignee if blank.
+  When the PR opens, move it to In Review unless it is Done or the PR is a revert.
+- "Done" means the task is completed in Asana, or its Status is Done (`1221080295964477`).
 - If coding starts and there is no task, don't create one yet. It is created when the PR is
-  about to open, so abandoned work leaves no task behind.
+  about to open, so abandoned work leaves no task behind. If someone asks for a task now, create it.
 - Nothing here moves a task when its PR merges.
 
 ## Title
 
 `<PREFIX>: <the work in plain words>`, under about 80 characters, written as if no PR existed.
-Non-engineers read these boards. Endpoint paths and table names are fine when they are the
+Non-engineers read these boards. For a stack or several PRs, name the whole piece of work. Endpoint paths and table names are fine when they are the
 subject. Leave out PR numbers, `fix:`-style prefixes, branch names, repo names and file paths.
 
 - Too much: `BE: hotfix(sns) filter out null code entries in audience-stats responses (PR #6871)`
@@ -201,7 +216,8 @@ A title that already starts with a prefix keeps it. Otherwise use the first matc
 | Sales Engineering work with no repo of its own | `SE:` |
 | Anything else | `PE:` |
 
-An issue hit in Flow always gets `AI:` or `FLOW:`, wherever the fix lands.
+An issue hit in Flow always gets `AI:` or `FLOW:`, wherever the fix lands. While the cause is
+unknown, use `AI:` when an answer or an agent's behavior is wrong and `FLOW:` for anything on screen.
 
 ## Description
 
@@ -226,11 +242,11 @@ list related tasks in it.
 ## When to ask
 
 File first and ask after. Ask one question, with a recommended answer. No answer means the task
-stays where it is. Ask when:
+stays where it is. If several apply, ask the first and mention the rest:
 
-- two features could fit
-- a new feature is needed, including a "v2"
-- the board lacks a standard field
+1. two features fit equally well
+2. a new feature is needed, including a "v2"
+3. the board lacks standard fields: name them all in one question
 
 Creating a feature is the exception: always confirm it first.
 

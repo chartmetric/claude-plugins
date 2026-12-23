@@ -81,11 +81,12 @@ One task per piece of work, not one per PR. Priority order:
 
    ```bash
    BASE=$(gh pr view <num> --repo <repo> --json baseRefName -q .baseRefName)
-   gh pr list --repo <repo> --head "$BASE" --state open --json number,body
+   gh pr list --repo <repo> --head "$BASE" --state all --json number,state,body
    ```
 
-   If the base is another open PR's branch, reuse the Asana link in that PR's body. If that PR has
-   no link yet, handle it first. PRs for the same work in several repos share one task too. Use a
+   If the base is another PR's branch, reuse the Asana link in that PR's body. If that PR has no
+   link yet, handle it first. A PR whose lower PR already merged shows the default branch as its
+   base, so also check whether its body says it is part of a stack. PRs for the same work in several repos share one task too. Use a
    separate task only when the PRs have different owners or belong to different features.
 3. A PR that needs no task (see "PRs that need no task" in `asana-task`'s rules) → skip this step
    and say so. A revert reuses the original PR's task.
@@ -94,7 +95,8 @@ One task per piece of work, not one per PR. Priority order:
    injection below covers it). It creates the task under its Roadmap feature, fills the fields, and
    drafts a reply in the thread for the user to send. The assignee is the user, who wrote the code.
 
-New or existing, the task ends up `In Review` once its PR is open, unless it is already Done:
+New or existing, the task ends up `In Review` once its PR is open, unless it is already Done or the
+PR is a revert:
 `asana-task` sets this from the "Status" section of its rules. For a task that already existed,
 ask it for that status change.
 
@@ -175,4 +177,4 @@ Full URLs on their own lines — no markdown-shortened links for PR/preview URLs
 - **PR already fully dressed** (has Asana + Slack lines, labels, assignee): verify each item instead of re-doing it; only fill gaps. This skill is idempotent — safe to run twice.
 - **Draft PR**: mark ready for review first (`gh api -X PATCH /repos/<repo>/pulls/<num>` won't do this — use `gh pr ready <num> --repo <repo>`), unless the user wants it kept draft; ask if unclear.
 - **User declines the Slack post**: still file the Asana task, without a Slack URL, and leave out the `Slack:` line.
-- **Asana fails or isn't connected**: ship the PR without the link and say so. Filing never blocks a PR.
+- **Asana fails, isn't connected, or `asana-task` can't read its rules**: ship the PR without the link and say so. Filing never blocks a PR.

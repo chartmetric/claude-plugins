@@ -21,7 +21,8 @@ else. It holds the boards, field IDs, feature picking, duplicate checks, statuse
 descriptions, and Casper follows the same file. This skill covers only what is specific to an
 engineer's session. If the two disagree, the rules file wins.
 
-If you can't read it, stop and say so. Never file from memory.
+If you can't read it, file nothing and say so: never file from memory. A PR still ships without
+the task.
 
 ## Inputs
 
@@ -48,14 +49,17 @@ Take these from the message, the args and the session:
 | Planner | The person who asked: the Slack thread's or issue's requester, looked up by name in Asana, or `me` if it was the user. Not found: leave blank and say so |
 | Followers | `me` |
 
+`Planner` takes a list with a user ID, so look yours up once with
+`mcp__claude_ai_Asana__get_me`. `me` works for assignee and followers.
+
 ## Workflow
 
 1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
    task: update it as the rules say, then go to step 6.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
 3. **Pick the board** from the feature's initiative.
-4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and no PR is
-   open, `In Review` when the PR is open.
+4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
+   task before the PR, `In Review` when the PR is open or this is part of shipping it.
 5. **Create,** in the rules' order of calls:
    - `mcp__claude_ai_Asana__create_tasks` with `parent`, `name`, `html_notes`, `assignee` and
      `followers`. Leave out `default_project` and `project_id`.
@@ -64,8 +68,8 @@ Take these from the message, the args and the session:
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
 7. **Report,** then ask the one question the rules call for, if any.
 
-**Only a status change** ("I'm starting on this task"): move the task as "Status" in the rules
-says and stop.
+**Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
+says, blank assignee and Planner included, and stop.
 
 **A new feature or a hierarchy fix:** follow "Kinds of ask" in the rules. Confirm a new feature
 with the user before creating it.
@@ -104,15 +108,15 @@ an `app.asana.com` task URL**.
 **Never put the PR URL in the `PR Preview Link` custom field** (`1213462685458499`) — that
 field is for a deploy-preview URL, not the pull request.
 
-Usually the task is created first and the PR follows, in which case `/cm-skills:ship-pr` puts
-`**Asana**: <task url>` in the body at creation and the Github PR section fills on its own —
-nothing to do here. Only when the **PR already exists** does it need patching:
+When the task exists before the PR, put `Asana: [<task title>](<task url>)` in the body at creation
+and the Github PR section fills on its own. `/cm-skills:ship-pr` adds that line itself, so skip
+this section when it asks you to. When the **PR already exists**, patch it:
 
 ```bash
 # parse owner/repo/N from the PR URL
 gh api repos/<owner>/<repo>/pulls/<N> -q .body > /tmp/.../body.md   # scratchpad, not the repo
-# append:  \n\n**Asana**: <task permalink_url>
-#          \n**Slack**: <slack thread URL>   # only if a Slack URL was given and isn't already in the body
+# append:  \n\nAsana: [<task title>](<task permalink_url>)
+#          \nSlack: <slack thread URL>   # only if a Slack URL was given and isn't already in the body
 gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 ```
 
