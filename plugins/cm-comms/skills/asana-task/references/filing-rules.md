@@ -1,0 +1,245 @@
+# Asana filing rules
+
+Casper reads this file from `main` at this exact path. Do not move or rename it.
+
+Two skills follow these rules: `asana-task` in this plugin, for engineers, and
+`filing-asana-tasks` in `chartmetric/casper`, for Casper. Change a rule here and both follow it.
+Each skill says how it starts, how it looks people up, and how it asks and replies.
+
+**Filing** means: check that no task exists, create it, put it under its Roadmap feature and on
+its board, fill in the fields, and link it to the PR and the Slack thread.
+
+The hierarchy is initiative → feature → task. An initiative is a top-level task on the Roadmap
+board, a feature is a subtask of an initiative, and a task is a subtask of a feature. Each task
+also sits on one working board.
+
+**Filing never blocks, pauses or fails a PR.** If Asana fails, ship without the task and say so.
+
+## Kinds of ask
+
+- **Task:** a subtask of a feature, on one working board. The usual case.
+- **Feature:** a subtask of an existing initiative, titled `Feature: …`, also added to that
+  initiative's board. Anyone may ask. First check for the same scope under this initiative and
+  the others, then confirm once, naming the initiative and the closest existing feature.
+- **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
+  Create nothing.
+
+Never create or edit an initiative. Never rewrite the description of an initiative or a
+feature, or of any task that already exists: images in it are lost. Add a comment instead.
+
+## Already filed?
+
+One task per piece of work. Check in this order and stop at the first match.
+
+1. **Same PR, thread or issue.** Search every board, Unified CM Tasks included, open and
+   completed.
+   - PR: use the `app.asana.com` task link in its body. Otherwise search task text for the PR URL.
+   - Slack thread: search the `Slack URL` field (`1206132751421626`) with a custom-field filter
+     (`contains`), once for each form people save: the root message's `p<digits>`, and a reply
+     link's `thread_ts=<seconds>.<micros>`. They are the same number: `p1776461959149649` is
+     `thread_ts=1776461959.149649`. Given a reply link, use its `thread_ts`, not its own `p…`.
+     Some boards have no `Slack URL` field, so also search task text for both forms.
+   - GitHub issue: search task text for its URL.
+2. **Same work, another PR.** These share one task, unless owner or feature differs:
+   - a stack: if the PR's base branch is another open PR's branch, use the link in that PR's body
+   - PRs for the same work in several repos
+   - a revert: use the original PR's task. Comment that the work was reverted, leave its status
+     alone, and say so in the reply. If the original has no task, file none.
+3. **Same work under the feature.** Once the feature is picked, read its open tasks. If one
+   covers this work, comment the new case or PR on it.
+4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
+   one cause. Compare causes, not symptoms, with Flow Product's tasks: open, or completed in the
+   last 90 days.
+   - Open match: comment the new case on it.
+   - Completed match: a regression. Create a new task and link the old one.
+
+**On a match**, use that task and create nothing. Then:
+
+- It has no parent: put it under the right feature. Keep a parent it already has.
+- It isn't on an initiative's board: add it to the right one. Leave it on its current boards.
+- Fill `Initiative`, `Planner`, `Slack URL` and assignee only where blank. Never replace a value.
+- It is completed: reopen it only if this work is a regression of it. Otherwise just link it.
+
+A search filter on `Initiative` is silently ignored and returns unrelated tasks. To find an
+initiative's tasks, walk initiative → features → tasks.
+
+## Pick the feature
+
+Read Roadmap (`1221039028131165`) live every time: its top-level tasks are the initiatives, and
+their subtasks are the features. Never use a saved list. Skip completed features and
+`Initiative: Security phase 1`, which is an incident tracker.
+
+**Bugs.** Use the first row that matches:
+
+| The bug | Goes under |
+|---|---|
+| Is in something an open feature is building or changing, and is major: it breaks the feature, gives wrong or missing results, or blocks a release | That feature |
+| Same, but minor: cosmetic, or the feature still does its job | That initiative's `Small bugs & polish` feature |
+| Is in something that has been live a long time, and no open feature is about it | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish` |
+
+**Everything else:**
+
+| Situation | What to do |
+|---|---|
+| One feature clearly fits | File there |
+| Two features could fit | File under the best guess, then ask one question |
+| It rebuilds something that exists | File under the current feature, then propose a "v2" feature |
+| Nothing fits | File under `Feature: Miscellaneous` (`1221311803567547`) and say so |
+
+**For both:**
+
+- **The feature a row names doesn't exist:** file under `Feature: Miscellaneous` for now and
+  propose the feature. Once someone confirms, create it and move the task. For a minor bug,
+  propose it under the bug's own initiative.
+- **The requester named a feature that looks wrong:** file under the better fit and say why.
+- **The work belongs to an initiative but sits under `Feature: Miscellaneous` for now:** its
+  board and `Initiative` are still those of the initiative it belongs to. Use Miscellaneous for
+  both only when the work belongs to no initiative.
+
+## Pick the board
+
+| Initiative | Initiative ID | Board | Board ID |
+|---|---|---|---|
+| Flow v2 / AI Assistant | `1220752144165944` | Flow Product | `1219226895297433` |
+| Casper | `1221286907760837` | Casper Product | `1220188089740595` |
+| Atomic On Demand | `1220752144165935` | Atomic On Demand Pipelines | `1220176086986214` |
+| Security & Reliability | `1221309777076430` | Security & reliability improvements | `1220579551512946` |
+| Onesheet | `1221427801018450` | Onesheet & Mobile, etc.. board | `1220643813837449` |
+| Native Mobile | `1221428035351080` | Onesheet & Mobile, etc.. board | `1220643813837449` |
+| Any other | read it from Roadmap | Miscellaneous | `1221814524417399` |
+
+A task on the Miscellaneous board still gets its real feature and `Initiative`. Never put a new
+task on Unified CM Tasks: it is being retired.
+
+## Fields
+
+| Field | ID | Value |
+|---|---|---|
+| Assignee | built in | Whoever writes the code. When Casper writes it, the person who asked. Blank when someone only asks for a task |
+| Planner (people) | `1206124268189011` | The person who asked |
+| Initiative (reference) | `1221435174652801` | A list with the initiative's ID, e.g. `["1220752144165944"]`. Never a feature's ID |
+| Status (one option) | `1221080248827359` | See "Status" |
+| Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
+
+Flow Product and Casper Product also have these. Each board has its own IDs, and both fields
+take a list:
+
+| Field | Flow Product | Casper Product |
+|---|---|---|
+| **Layer** | `1219266884720237` | `1220187952789671` |
+| Product | `1219266884720238` | `1220187952789672` |
+| Agent | `1219266884720239` | `1220187952789673` |
+| **Improvement/Feature** | `1219266884720241` | `1220187952789675` |
+| New Feature | `1219266884720242` | `1220187952789676` |
+| New Version - Existing Feature | `1219266884720243` | `1220187952789677` |
+| Improvement | `1219266884720244` | `1220187952789678` |
+| Refactoring | `1219266884720245` | `1220187952789679` |
+| Bug | `1219371114131536` | `1220187952789680` |
+
+- **Layer:** Agent when the change is in how the AI answers or acts (prompts, tools, the agent
+  backend). Product when it is in the screens, the Slack or Telegram bot, or an API or web app
+  behind them. Both when both.
+- **Improvement/Feature:** Bug when something is broken or gives wrong output. Improvement when
+  it works but should be better. New Feature for a new capability. New Version for a rebuild of
+  something that exists. Refactoring for code-only work.
+
+Leave every other field alone. PMs set Urgency Score. Casper Product's old `PM` field is not
+used: set `Planner`.
+
+**Order of calls.** Asana accepts a board's fields only once the task is on that board:
+
+1. Create the task with `parent` = the feature, plus its title, description and assignee.
+2. Add it to the board, in the section from "Status".
+3. Set the fields.
+
+If a later call fails, retry that call. Never create the task again.
+
+**A board without one of the standard fields:** set the ones it has, and ask in the reply
+whether to add the missing one. With no `Slack URL` field, the thread link in the description is
+enough.
+
+## Status
+
+| When | Status | Option ID | Section |
+|---|---|---|---|
+| Someone asks for a task | Todo | `1221080295964474` | Backlog |
+| Someone, or Casper, starts coding | In progress | `1221080295964475` | In progress |
+| The PR is open | In Review | `1221080295964476` | Being reviewed |
+
+- Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
+  In progress. No match: leave the section alone.
+- A task that already exists moves forward with the work. When coding starts, move it to
+  In progress unless it is already In Review or Done. When the PR opens, move it to In Review
+  unless it is Done.
+- If coding starts and there is no task, don't create one yet. It is created when the PR is
+  about to open, so abandoned work leaves no task behind.
+- Nothing here moves a task when its PR merges.
+
+## Title
+
+`<PREFIX>: <the work in plain words>`, under about 80 characters, written as if no PR existed.
+Non-engineers read these boards. Endpoint paths and table names are fine when they are the
+subject. Leave out PR numbers, `fix:`-style prefixes, branch names, repo names and file paths.
+
+- Too much: `BE: hotfix(sns) filter out null code entries in audience-stats responses (PR #6871)`
+- Better: `BE: Fix 500 on YouTube/TikTok artist audience stats`
+
+A title that already starts with a prefix keeps it. Otherwise use the first match:
+
+| The work | Prefix |
+|---|---|
+| `melodi-worker`, `casper` (also called `kevin-slack-bot`) | `AI:` |
+| `chartmetric-flow`, `chartmetric-flow-slack-bot`, or an issue hit in Flow but fixed in the API or web app | `FLOW:` |
+| API and web app together | `PE:` |
+| `chartmetric-api` | `BE:` |
+| `chartmetric-web-app`, `chartmetric-design-system` | `FE:` |
+| `chartmetric-mcp`, `chartmetric-maestro-mcp` | `MCP:` |
+| `chartmetric_data_script`, `data_infra`, `data_utils`, `chartmetric-data-ssr` | `DE:` |
+| `chartmetric-infra`, `terraform-modules` | `INFRA:` |
+| `admini-tool` | `ADMIN:` |
+| `chartmetric-native-mobile-app` | `MOBILE:` |
+| Sales Engineering work with no repo of its own | `SE:` |
+| Anything else | `PE:` |
+
+An issue hit in Flow always gets `AI:` or `FLOW:`, wherever the fix lands.
+
+## Description
+
+Always write one, as `html_notes` wrapped in `<body>…</body>`. Allowed tags: `strong em u s code
+ol ul li a blockquote pre h1 h2 hr`. Asana rejects `<p>` and `<br/>`. Leave out empty sections.
+
+```html
+<body>
+<h2>Outcome</h2><ul><li>What someone gets, or what the customer hit.</li></ul>
+<h2>Root cause</h2><ul><li>Bugs only. Repo and mechanism. Say "suspected" if not confirmed.</li></ul>
+<h2>Scope</h2><ul><li>What done looks like.</li></ul>
+<h2>Links</h2><ul><li><a href="…">Slack thread</a></li><li><a href="…">Fix for the null names</a></li></ul>
+</body>
+```
+
+Link labels describe the target. Never use a bare "PR #97".
+
+**The PR body** carries exactly one `app.asana.com` link, to the task that PR implements:
+`Asana: [<task title>](<task URL>)`. Asana attaches the PR to every task linked there, so don't
+list related tasks in it.
+
+## When to ask
+
+File first and ask after. Ask one question, with a recommended answer. No answer means the task
+stays where it is. Ask when:
+
+- two features could fit
+- a new feature is needed, including a "v2"
+- the board lacks a standard field
+
+Creating a feature is the exception: always confirm it first.
+
+Say in the reply, without asking: the task link, its feature and initiative, why if it was a
+judgement call, and anything left blank, such as a Planner who isn't in Asana.
+
+## PRs that need no task
+
+- Dependency-bot PRs, such as Dependabot or Renovate.
+- Casper's own memory or skill tweaks: changes Casper makes to itself that nobody asked for.
+
+Reverts are not on this list: they reuse the original PR's task.
