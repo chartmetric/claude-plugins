@@ -107,7 +107,10 @@ user, who wrote the code.
 The task ends up `In Review` once its PR is open, unless it is already Done or the PR is a revert.
 
 Then inject the piece's own task into each of its PR bodies, under `### Notes` (REST PATCH, preserve
-everything else). A body that already links a task keeps its link:
+everything else). A body that already links the right task needs nothing. Never replace or delete a
+task link someone else wrote: if a body links a task that you know is the wrong one, leave the text,
+don't report that PR as linked, and tell the user which PR it is, which task it links, and which one
+it should link. Otherwise add:
 
 ```
 Asana: [<exact task name>](<task permalink_url>)
