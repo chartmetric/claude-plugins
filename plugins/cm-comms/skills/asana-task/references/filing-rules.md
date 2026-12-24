@@ -203,8 +203,8 @@ and when you are only changing a task's status or marking that coding started.
 2. **Always ask permission to add the missing ones,** naming the board and the fields: "Security &
    reliability improvements has no Planner or Slack URL field. Can I add them?"
 3. After a yes, add the existing shared fields to the board by the IDs above, then fill them in on
-   the task, and `Initiative` on a feature you added to that board. Never create a new field with the same name. If you can't add them, say so and ask the
-   person to add them.
+   the task, and `Initiative` on a feature you added to that board. Never create a new field with
+   the same name. If you can't add them, say so and ask the person to add them.
 
 Never add a field to a board without that yes. No answer means the board stays as it is.
 
