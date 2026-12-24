@@ -54,8 +54,9 @@ for the same piece of work**, one this work would finish. Read a candidate befor
    - a stack: if the PR's base branch is another PR's branch, or its body says it is part of a
      stack, use the link in the PR below it. That PR may have merged already
    - PRs for the same work in several repos
-   - a revert: use the original PR's task. Comment that the work was reverted, leave its status
-     alone, and say so in the reply. If the original has no task, file none.
+   - a revert: use the original PR's task. Comment that the work was reverted and say so in the
+     reply. Change nothing else, on the task or its feature: skip "On a match" below. If the
+     original has no task, file none.
 3. **Same work under the feature.** Once the feature is picked, read its open tasks, including
    those nested under a grouping task. If one covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
@@ -67,11 +68,12 @@ for the same piece of work**, one this work would finish. Read a candidate befor
 **Several candidates, and reading them doesn't settle which is this work's:** update none, leave any
 links as they are, ship the PR, and ask which one is right.
 
-**On a match**, use that task and create nothing. Then:
+**On a match** (not a revert), use that task and create nothing. Then:
 
 - It has no parent: put it under the right feature. Keep a parent it already has.
 - It isn't on an initiative's board: add it to the right one. Leave it on its current boards.
 - Fill `Initiative`, `Planner`, `Slack URL` and assignee only where blank. Never replace a value.
+- Its feature isn't on the board: add it, as "The feature goes on the board too" says.
 - It is Done: reopen it only if this work is a regression of it. Otherwise just link it.
 
 A search filter on `Initiative` is silently ignored and returns unrelated tasks. To find an
@@ -181,11 +183,14 @@ used: set `Planner`.
 If a later call fails, retry that call. Never create the task again.
 
 **The feature goes on the board too.** Being under an initiative on Roadmap doesn't put a feature on
-that initiative's board. Whenever you file a task or update an existing one, read its feature's
-boards. If the feature isn't on its own initiative's board, add it, without asking:
+that initiative's board. When you create a task, or match an existing one, read its feature's boards.
+If the feature isn't on its own initiative's board, add it, without asking. Skip this for a revert,
+and when you are only changing a task's status or marking that coding started.
 
 - Section: In progress when the task is In progress or In Review, otherwise Backlog.
 - Fill `Initiative` on the feature if it is blank. Change nothing else on it, `Status` included.
+- The board has no `Initiative` field: add the feature to the board anyway, and fill the field in if
+  someone says yes to adding it (next).
 - A feature already on that board stays as it is, in the section it is in.
 - "Its own initiative" matters for parked tasks: `Feature: Miscellaneous` goes on the Miscellaneous
   board, even when the task is on Flow Product.
@@ -198,7 +203,7 @@ boards. If the feature isn't on its own initiative's board, add it, without aski
 2. **Always ask permission to add the missing ones,** naming the board and the fields: "Security &
    reliability improvements has no Planner or Slack URL field. Can I add them?"
 3. After a yes, add the existing shared fields to the board by the IDs above, then fill them in on
-   the task. Never create a new field with the same name. If you can't add them, say so and ask the
+   the task, and `Initiative` on a feature you added to that board. Never create a new field with the same name. If you can't add them, say so and ask the
    person to add them.
 
 Never add a field to a board without that yes. No answer means the board stays as it is.

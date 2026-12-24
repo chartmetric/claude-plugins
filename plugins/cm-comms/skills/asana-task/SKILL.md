@@ -55,7 +55,8 @@ Take these from the message, the args and the session:
 ## Workflow
 
 1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
-   task: update it as the rules say, then go to step 6.
+   task: update it as the rules say, its feature's board included, then go to step 6. A revert only
+   gets a comment.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
 3. **Pick the board** from the initiative the work belongs to, even when the task is parked under
    `Feature: Miscellaneous`.
@@ -66,15 +67,15 @@ Take these from the message, the args and the session:
      `followers`. Leave out `default_project` and `project_id`.
    - `mcp__claude_ai_Asana__update_tasks` with `add_projects` (board and section).
    - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID.
-   - The feature, if it isn't on its initiative's board yet: `add_projects`, then `custom_fields`,
-     as "The feature goes on the board too" in the rules says. Do this for an existing task as well.
+   - The feature, if it isn't on its own initiative's board yet: `add_projects`, then
+     `custom_fields`, as "The feature goes on the board too" in the rules says.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
 7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
    fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
    with `add_custom_fields`, then fill them in on the task.
 
 **Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
-says, blank assignee and Planner included, and stop.
+says, blank assignee and Planner included, and stop. Leave its feature alone.
 
 **A new feature or a hierarchy fix:** follow "Kinds of ask" in the rules. Confirm a new feature
 with the user before creating it.
@@ -132,10 +133,11 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
 - **After patching, check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
-  workflow that also runs when a PR body is edited, and it takes about half a minute. Read the
-  task's attachments (`mcp__claude_ai_Asana__get_attachments`). If the PR isn't there, because the
-  repo has no such workflow (`claude-plugins`, for example), tell the user to use "Add GitHub pull
-  request" in Asana.
+  workflow that also runs when a PR body is edited, usually within half a minute. Wait 30 seconds
+  and read the task's attachments (`mcp__claude_ai_Asana__get_attachments`). Not there: wait another
+  minute and read them once more. Still not there: say it isn't attached yet, and that "Add GitHub
+  pull request" in Asana does it by hand. Repos without the workflow, such as `claude-plugins`, always
+  need that.
 - **Exactly one `app.asana.com` URL in the PR body.** The integration attaches the PR to every
   task URL it finds, so listing follow-up tasks under "Relevant Links → Other" silently links
   the PR to work it does not implement. With N tasks, each PR gets only the task it implements.
@@ -161,7 +163,7 @@ Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
 - Its feature, initiative and board, and why if it was a judgement call. Say if you added the
-  feature to the board
+  feature to its board
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
