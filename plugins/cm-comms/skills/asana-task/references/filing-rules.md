@@ -176,8 +176,20 @@ used: set `Planner`.
 1. Create the task with `parent` = the feature, plus its title, description and assignee.
 2. Add it to the board, in the section from "Status".
 3. Set the fields.
+4. Put its feature on the board, if it isn't there (next).
 
 If a later call fails, retry that call. Never create the task again.
+
+**The feature goes on the board too.** Being under an initiative on Roadmap doesn't put a feature on
+that initiative's board. Whenever you file a task or update an existing one, read its feature's
+boards. If the feature isn't on its own initiative's board, add it, without asking:
+
+- Section: In progress when the task is In progress or In Review, otherwise Backlog.
+- Fill `Initiative` on the feature if it is blank. Change nothing else on it, `Status` included.
+- A feature already on that board stays as it is, in the section it is in.
+- "Its own initiative" matters for parked tasks: `Feature: Miscellaneous` goes on the Miscellaneous
+  board, even when the task is on Flow Product.
+- Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
 `Slack URL`. Before filing, read the board's fields. If any of the four is missing:
@@ -275,7 +287,8 @@ say which one.`
 Creating a feature is the exception: always confirm it first.
 
 Say in the reply, without asking: the task link, its feature and initiative, why if it was a
-judgement call, and anything left blank, such as a Planner who isn't in Asana.
+judgement call, the feature if you added it to a board, and anything left blank, such as a Planner
+who isn't in Asana.
 
 ## PRs that need no task
 

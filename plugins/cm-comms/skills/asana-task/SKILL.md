@@ -66,6 +66,8 @@ Take these from the message, the args and the session:
      `followers`. Leave out `default_project` and `project_id`.
    - `mcp__claude_ai_Asana__update_tasks` with `add_projects` (board and section).
    - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID.
+   - The feature, if it isn't on its initiative's board yet: `add_projects`, then `custom_fields`,
+     as "The feature goes on the board too" in the rules says. Do this for an existing task as well.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
 7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
    fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
@@ -158,7 +160,8 @@ include the message text so the user can paste it.
 Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
-- Its feature, initiative and board, and why if it was a judgement call
+- Its feature, initiative and board, and why if it was a judgement call. Say if you added the
+  feature to the board
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
