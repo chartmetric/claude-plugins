@@ -239,13 +239,23 @@ when you are only changing a task's status, unless the task has no `Status` fiel
   names as "Status" says.
 - Fill `Initiative` on the feature if it is blank. Change nothing else on it, `Status` included.
 - The board has no `Initiative` field: add the feature to the board anyway, and fill the field in if
-  someone says yes to adding it (next).
-- A feature already on that board stays in the section it is in. People move features between
-  sections: one can hold many tasks, so one task's progress doesn't say where it belongs.
+  someone says yes to adding it (see "A board missing standard fields").
+- A feature already on that board stays in the section it is in, with one exception: "A feature
+  starts with its first task" (next).
 - `Feature: Miscellaneous` goes on the Miscellaneous board, even when a task parked under it
-  belongs to Flow. Add it to Backlog whatever the task's status. Like any feature already on its board,
-  it isn't moved after that.
+  belongs to Flow. Add it to Backlog whatever the task's status, and never move it after that.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
+
+**A feature starts with its first task.** Whenever you move a task to In progress or In Review, or
+create it there, read its feature's section on the feature's board. If that is Backlog, move the
+feature to In progress, without asking. Adding it to the same board again with the new section moves it.
+
+- This is the only move you make. People do the rest, such as Being reviewed: a feature can hold many
+  tasks, so one task's progress doesn't say the whole feature is there.
+- Leave it alone when it is in any other section, when it is completed, when the board has no
+  In progress section, for `Feature: Miscellaneous`, and for a revert.
+- Move only its section. Its `Status` stays as it is.
+- Say in the reply that you moved it. If the call fails, say that instead, and carry on.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
 `Slack URL`. If any of the four is missing:

@@ -80,8 +80,8 @@ Take these from the message, the args and the session:
    with `add_custom_fields`, then fill them in on the task.
 
 **Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
-says, blank fields included, and stop. Leave its feature alone, unless the task has no
-`Status` field.
+says, blank fields included, and stop. Its feature changes only if the task has no `Status` field, or
+if this task is starting and the feature is still in Backlog ("A feature starts with its first task").
 
 **A new feature or a hierarchy fix:** follow "Kinds of ask" in the rules. Confirm a new feature
 with the user before creating it.
@@ -169,7 +169,7 @@ Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
 - Its feature, the feature's initiative and board, and why if it was a judgement call. Say if you
-  added the feature to its board, or if the board didn't come from the initiative's `Board:` link
+  added the feature to its board or moved it to In progress, or if the board didn't come from the initiative's `Board:` link
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
