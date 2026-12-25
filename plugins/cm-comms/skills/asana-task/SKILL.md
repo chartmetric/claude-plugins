@@ -59,7 +59,9 @@ Take these from the message, the args and the session:
    gets a comment.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
 3. **Pick the board** from the initiative the work belongs to, even when the task is parked under
-   `Feature: Miscellaneous`.
+   `Feature: Miscellaneous`. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
+   To match by name, use `mcp__claude_ai_Asana__search_objects` (`resource_type: "project"`), then
+   `mcp__claude_ai_Asana__get_project` for each candidate's fields.
 4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open.
 5. **Create,** in the rules' order of calls:
@@ -166,7 +168,7 @@ Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
 - Its feature, initiative and board, and why if it was a judgement call. Say if you added the
-  feature to its board
+  feature to its board, or if the board didn't come from the initiative's `Board:` link
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed

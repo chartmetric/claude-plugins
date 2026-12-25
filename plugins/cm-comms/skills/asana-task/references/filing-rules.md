@@ -125,20 +125,30 @@ actively built, so their bugs never use the last row.
 Use the initiative the work belongs to. That is usually the feature's initiative, but not when the
 task is only parked under `Feature: Miscellaneous`.
 
-| Initiative | Board | Board ID |
-|---|---|---|
-| Flow v2 / AI Assistant | Flow Product | `1219226895297433` |
-| Casper | Casper Product | `1220188089740595` |
-| Atomic On Demand | Atomic On Demand Pipelines | `1220176086986214` |
-| Security & Reliability | Security & reliability improvements | `1220579551512946` |
-| Onesheet | Onesheet & Mobile, etc.. board | `1220643813837449` |
-| Native Mobile | Onesheet & Mobile, etc.. board | `1220643813837449` |
-| Any other | Miscellaneous | `1221814524417399` |
+An initiative with its own board says so in its Roadmap description, on a line of its own:
+`Board: <link to the board>`. Read the description live every time, and use the first step that gives
+a board:
 
-Titles on Roadmap start with `Initiative: ` and then these names, and may say more: "Initiative: Casper
-(Internal Coding Agent)" is Casper. If a name here is no longer on Roadmap, it was probably renamed.
-Use its row for the initiative that is clearly the same one, and say so in the reply. If it isn't
-clear, treat the initiative as "Any other", and ask in the reply which board it belongs on.
+1. **The link.** Read `html_notes`, because Asana can show the link as just the board's name. The
+   board's ID is the number after `/project/` in the link, or after `/0/` in an older one. Only a
+   `Board:` line counts, not other links in the description. Go to step 2 if there is no such line,
+   if two of them name different boards, or if the board is archived or won't open.
+2. **The name.** Search Asana's projects for each main word of the initiative's name, one word at a
+   time: a whole phrase often finds nothing. A board fits only if its name is clearly about this
+   initiative, it isn't archived, and it has all four standard fields (see "Fields"): older boards
+   with similar names lack some. A board shared by several initiatives, such as "Onesheet & Mobile,
+   etc.. board", fits each of them. Exactly one fits: use it. Say in the reply that you matched it by
+   name, and give the line the initiative should have: `Board: <link>`.
+3. **Neither,** or the search failed. Use the Miscellaneous board (`1221814524417399`), and say in
+   the reply that no board was found for the initiative.
+
+If you couldn't use a `Board:` line the initiative already has, the reply also says what is wrong with
+it, and that the right line should replace it.
+
+`Initiative: Miscellaneous` always uses the Miscellaneous board: skip the steps, and don't ask for a
+link. An initiative **has its own board** when step 1 or 2 gives one other than Miscellaneous.
+
+Never stop to ask which board to use, and never add the `Board:` line yourself: a person does that.
 
 A task on the Miscellaneous board still gets its real feature and `Initiative`. Never put a new
 task on Unified CM Tasks: it is being retired.
@@ -198,6 +208,8 @@ and when you are only changing a task's status or marking that coding started.
 - The board has no `Initiative` field: add the feature to the board anyway, and fill the field in if
   someone says yes to adding it (next).
 - A feature already on that board stays as it is, in the section it is in.
+- That board is the one "Pick the board" gives for the feature's initiative. When it gives
+  Miscellaneous, the feature goes there too.
 - "Its own initiative" matters for parked tasks: `Feature: Miscellaneous` goes on the Miscellaneous
   board, even when the task is on Flow Product.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
