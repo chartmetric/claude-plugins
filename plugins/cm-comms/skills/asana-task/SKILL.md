@@ -1,9 +1,9 @@
 ---
 name: asana-task
 description: >-
-  File Asana task(s) under the right Chartmetric Roadmap feature and on the right board, from the
-  session, a PR, free text, a Slack thread, or a GitHub issue. Checks for an existing task first,
-  picks the feature and board from the live Roadmap, prefixes the title (BE:/FE:/MCP:/PE:/…),
+  File Asana task(s) under the right Chartmetric Roadmap feature, from the session, a PR, free
+  text, a Slack thread, or a GitHub issue. Checks for an existing task first, picks the feature
+  from the live Roadmap, makes sure it is on its board, prefixes the title (BE:/FE:/MCP:/PE:/…),
   fills Initiative, Planner, Status and Slack URL, and links the PR through its body. Also moves
   an existing task's status, and creates a feature or fixes a task's parent on request. Given a
   Slack URL, reads the thread, can split it into N tasks, and drafts a reply. Triggers -
@@ -58,29 +58,30 @@ Take these from the message, the args and the session:
    task: update it as the rules say, its feature's board included, then go to step 6. A revert only
    gets a comment.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
-3. **Pick the board** from the initiative the work belongs to, even when the task is parked under
-   `Feature: Miscellaneous`. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
+3. **Pick the feature's board** from the initiative the feature is under. The task itself goes on no
+   board. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
    To match by name, use `mcp__claude_ai_Asana__search_objects` (`resource_type: "project"`), then
    `mcp__claude_ai_Asana__get_project` for each candidate's fields.
 4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open.
 5. **Create,** in the rules' order of calls:
+   - The feature, if it isn't on its board yet: `mcp__claude_ai_Asana__update_tasks` with
+     `add_projects` (board and section), then `custom_fields`, as "The feature goes on the board" in
+     the rules says.
    - `mcp__claude_ai_Asana__create_tasks` with `parent`, `name`, `html_notes`, `assignee` and
-     `followers`. Leave out `default_project` and `project_id`.
-   - `mcp__claude_ai_Asana__update_tasks` with `add_projects` (board and section).
+     `followers`. Leave out `default_project` and `project_id`: the task goes on no board.
    - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID. Get the
      option IDs from `mcp__claude_ai_Asana__get_project` with `opt_fields` set to
      `custom_field_settings.custom_field.name`, `….resource_subtype`, `….enum_options.name` and
-     `….enum_options.enabled`.
-   - The feature, if it isn't on its own initiative's board yet: `add_projects`, then
-     `custom_fields`, as "The feature goes on the board too" in the rules says.
+     `….enum_options.enabled`, on the feature's board.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
 7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
    fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
    with `add_custom_fields`, then fill them in on the task.
 
 **Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
-says, blank assignee and Planner included, and stop. Leave its feature alone.
+says, blank assignee and Planner included, and stop. Leave its feature alone, unless the task has no
+`Status` field.
 
 **A new feature or a hierarchy fix:** follow "Kinds of ask" in the rules. Confirm a new feature
 with the user before creating it.
@@ -167,8 +168,8 @@ include the message text so the user can paste it.
 Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
-- Its feature, initiative and board, and why if it was a judgement call. Say if you added the
-  feature to its board, or if the board didn't come from the initiative's `Board:` link
+- Its feature, the feature's initiative and board, and why if it was a judgement call. Say if you
+  added the feature to its board, or if the board didn't come from the initiative's `Board:` link
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
@@ -179,20 +180,21 @@ Report in about 3-5 lines:
 
 → A request, so no assignee, `Todo`, and Planner = whoever reported it in the thread. The cause is
 in `melodi-worker`, so "AI: Flow weekly digest has no TikTok video-level data". Under
-`Feature: Answer Quality, Citations & Trust` (Flow v2), on Flow Product. Reply drafted.
+`Feature: Answer Quality, Citations & Trust` (Flow v2), which goes on Flow Product first if it isn't
+there. Reply drafted.
 
 > `/asana-task https://github.com/chartmetric/chartmetric-api/pull/6871` (the user's PR)
 
 → "BE: Fix 500 on YouTube/TikTok artist audience stats": no `hotfix(sns):`, no PR number. Upkeep of
 something long live, and no maintenance feature exists for it, so it goes under
-`Feature: Miscellaneous`, on the Miscellaneous board, `In Review`, assignee = me. Patches the PR
+`Feature: Miscellaneous`, which is on the Miscellaneous board, `In Review`, assignee = me. Patches the PR
 body, checks that the PR was attached, and asks whether to create a maintenance
 feature.
 
 > `/asana-task Settings tab for the Casper console` (session in `casper`, no PR yet)
 
-→ "AI: Settings tab in the Casper console" under `Feature: Casper Chat API & Console` (Casper), on
-Casper Product, `In progress`, assignee and Planner = me.
+→ "AI: Settings tab in the Casper console" under `Feature: Casper Chat API & Console` (Casper), which
+is on Casper Product. `In progress`, assignee and Planner = me.
 
 > `/asana-task create 2 tasks from https://chartmetric.slack.com/archives/C0AJ1LU8ETT/p1776806127834209?thread_ts=1776806100.000100 assignee Jay`
 
