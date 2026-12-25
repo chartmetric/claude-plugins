@@ -105,7 +105,7 @@ actively built, so their bugs never use the last row.
 |---|---|
 | One feature clearly fits | File there |
 | It rebuilds something that exists | File under the current feature, then propose a "v2" feature |
-| Nothing fits | File under `Feature: Miscellaneous` (`1221311803567547`) and say so |
+| Nothing fits | File under `Feature: Miscellaneous`, in `Initiative: Miscellaneous`, and say so |
 
 **For both:**
 
@@ -125,15 +125,19 @@ actively built, so their bugs never use the last row.
 Use the initiative the work belongs to. That is usually the feature's initiative, but not when the
 task is only parked under `Feature: Miscellaneous`.
 
-| Initiative | Initiative ID | Board | Board ID |
-|---|---|---|---|
-| Flow v2 / AI Assistant | `1220752144165944` | Flow Product | `1219226895297433` |
-| Casper | `1221286907760837` | Casper Product | `1220188089740595` |
-| Atomic On Demand | `1220752144165935` | Atomic On Demand Pipelines | `1220176086986214` |
-| Security & Reliability | `1221309777076430` | Security & reliability improvements | `1220579551512946` |
-| Onesheet | `1221427801018450` | Onesheet & Mobile, etc.. board | `1220643813837449` |
-| Native Mobile | `1221428035351080` | Onesheet & Mobile, etc.. board | `1220643813837449` |
-| Any other | read it from Roadmap | Miscellaneous | `1221814524417399` |
+| Initiative | Board | Board ID |
+|---|---|---|
+| Flow v2 / AI Assistant | Flow Product | `1219226895297433` |
+| Casper | Casper Product | `1220188089740595` |
+| Atomic On Demand | Atomic On Demand Pipelines | `1220176086986214` |
+| Security & Reliability | Security & reliability improvements | `1220579551512946` |
+| Onesheet | Onesheet & Mobile, etc.. board | `1220643813837449` |
+| Native Mobile | Onesheet & Mobile, etc.. board | `1220643813837449` |
+| Any other | Miscellaneous | `1221814524417399` |
+
+Titles on Roadmap start with `Initiative: ` and then these names, and may say more: "Initiative: Casper
+(Internal Coding Agent)" is Casper. If a name here is no longer on Roadmap, it was probably renamed.
+Use its row for the initiative that is clearly the same one, and say so in the reply.
 
 A task on the Miscellaneous board still gets its real feature and `Initiative`. Never put a new
 task on Unified CM Tasks: it is being retired.
@@ -144,34 +148,29 @@ task on Unified CM Tasks: it is being retired.
 |---|---|---|
 | Assignee | built in | Whoever writes the code. When Casper writes it, the person who asked. Blank when someone only asks for a task, or when nobody asked |
 | Planner (people) | `1206124268189011` | The person who asked: a list with their Asana user ID. An engineer who starts the work themselves is the person who asked. Blank when nobody asked |
-| Initiative (reference) | `1221435174652801` | A list with the initiative's ID, e.g. `["1220752144165944"]`. Never a feature's ID |
+| Initiative (reference) | `1221435174652801` | A list with the task ID of the initiative on Roadmap: `["<ID>"]`. Never a feature's ID |
 | Status (one option) | `1221080248827359` | See "Status" |
 | Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
 
-Flow Product and Casper Product also have these. Each board has its own IDs, and both fields
-take a list:
-
-| Field | Flow Product | Casper Product |
-|---|---|---|
-| **Layer** | `1219266884720237` | `1220187952789671` |
-| Product | `1219266884720238` | `1220187952789672` |
-| Agent | `1219266884720239` | `1220187952789673` |
-| **Improvement/Feature** | `1219266884720241` | `1220187952789675` |
-| New Feature | `1219266884720242` | `1220187952789676` |
-| New Version - Existing Feature | `1219266884720243` | `1220187952789677` |
-| Improvement | `1219266884720244` | `1220187952789678` |
-| Refactoring | `1219266884720245` | `1220187952789679` |
-| Bug | `1219371114131536` | `1220187952789680` |
+Some boards, such as Flow Product and Casper Product, also have `Layer` and `Improvement/Feature`. Fill
+them in wherever the board has them:
 
 - **Layer:** Agent when the change is in how the AI answers or acts (prompts, tools, the agent
   backend). Product when it is in the screens, the Slack or Telegram bot, or an API or web app
   behind them. Both when both.
 - **Improvement/Feature:** Bug when something is broken or gives wrong output. Improvement when
   it works but should be better. New Feature for a new capability. New Version for a rebuild of
-  something that exists. Refactoring for code-only work.
+  something that exists ("New Version - Existing Feature"). Refactoring for code-only work.
 
 Leave every other field alone. PMs set Urgency Score. Casper Product's old `PM` field is not
 used: set `Planner`.
+
+**Options go by name.** Asana wants an option's ID, and the same option has a different ID on each
+board. Read the board's fields before filing, asking for each field's type and its options' names,
+IDs and whether they are enabled. Then use the ID of the enabled option with that exact name,
+ignoring case. `multi_enum` fields take a list of option IDs, `enum` fields a single one. If no option
+has that name, leave the field blank and name the missing option in the reply. Never pick the
+closest one, create an option, or reuse an ID from memory or another board.
 
 **Order of calls.** Asana accepts a board's fields only once the task is on that board:
 
@@ -197,7 +196,7 @@ and when you are only changing a task's status or marking that coding started.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
-`Slack URL`. Before filing, read the board's fields. If any of the four is missing:
+`Slack URL`. If any of the four is missing:
 
 1. File the task with the fields the board has. Keep the thread link in the description.
 2. **Always ask permission to add the missing ones,** naming the board and the fields: "Security &
@@ -210,11 +209,11 @@ Never add a field to a board without that yes. No answer means the board stays a
 
 ## Status
 
-| When | Status | Option ID | Section |
-|---|---|---|---|
-| Someone asks for a task | Todo | `1221080295964474` | Backlog |
-| Someone, or Casper, starts coding | In progress | `1221080295964475` | In progress |
-| The PR is open | In Review | `1221080295964476` | Being reviewed |
+| When | Status | Section |
+|---|---|---|
+| Someone asks for a task | Todo | Backlog |
+| Someone, or Casper, starts coding | In progress | In progress |
+| The PR is open | In Review | Being reviewed |
 
 - Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
   In progress. No match: leave the section alone.
@@ -223,7 +222,7 @@ Never add a field to a board without that yes. No answer means the board stays a
   When the PR opens, move it to In Review unless it is Done or the PR is a revert.
 - A task on no initiative board (only on Unified, for example) has no `Status` field. Add it to the
   right board first, as "Already filed?" says.
-- "Done" means the task is completed in Asana, or its Status is Done (`1221080295964477`).
+- "Done" means the task is completed in Asana, or its Status is Done.
 - If coding starts and there is no task, don't create one yet. It is created when the PR is
   about to open, so abandoned work leaves no task behind. If someone asks for a task now, create it.
 - Nothing here moves a task when its PR merges.

@@ -17,7 +17,7 @@ description: >-
 ## First: read the rules
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/asana-task/references/filing-rules.md` in full before anything
-else. It holds the boards, field IDs, feature picking, duplicate checks, statuses, titles and
+else. It holds the boards, fields, feature picking, duplicate checks, statuses, titles and
 descriptions, and Casper follows the same file. This skill covers only what is specific to an
 engineer's session. If the two disagree, the rules file wins.
 
@@ -66,7 +66,10 @@ Take these from the message, the args and the session:
    - `mcp__claude_ai_Asana__create_tasks` with `parent`, `name`, `html_notes`, `assignee` and
      `followers`. Leave out `default_project` and `project_id`.
    - `mcp__claude_ai_Asana__update_tasks` with `add_projects` (board and section).
-   - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID.
+   - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID. Get the
+     option IDs from `mcp__claude_ai_Asana__get_project` with `opt_fields` set to
+     `custom_field_settings.custom_field.name`, `….resource_subtype`, `….enum_options.name` and
+     `….enum_options.enabled`.
    - The feature, if it isn't on its own initiative's board yet: `add_projects`, then
      `custom_fields`, as "The feature goes on the board too" in the rules says.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
@@ -111,7 +114,7 @@ attachment* created by the GitHub↔Asana integration — it is not a writable c
 the Asana MCP has no attachment-create tool. The integration fires when the **PR body contains
 an `app.asana.com` task URL**.
 
-**Never put the PR URL in the `PR Preview Link` custom field** (`1213462685458499`) — that
+**Never put the PR URL in the `PR Preview Link` custom field** — that
 field is for a deploy-preview URL, not the pull request.
 
 When the task exists before the PR, put `Asana: [<task title>](<task url>)` in the body at creation
