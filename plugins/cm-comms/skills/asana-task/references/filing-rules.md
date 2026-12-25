@@ -6,18 +6,21 @@ Two skills follow these rules: `asana-task` in this plugin, for engineers, and
 `filing-asana-tasks` in `chartmetric/casper`, for Casper. Change a rule here and both follow it.
 Each skill says how it starts, how it looks people up, and how it asks and replies.
 
-**Filing** means: check that no task exists, create it, put it under its Roadmap feature and on
-its board, fill in the fields, and link it to the PR and the Slack thread.
+**Filing** means: check that no task exists, create it under its Roadmap feature, fill in the
+fields, and link it to the PR and the Slack thread.
 
 The hierarchy is initiative → feature → task. An initiative is a top-level task on the Roadmap
-board, a feature is a subtask of an initiative, and a task is a subtask of a feature. Each task
-also sits on one working board.
+board, a feature is a subtask of an initiative, and a task is a subtask of a feature.
+
+**Features sit on the working boards; tasks don't.** A task shows on the board nested under its
+feature. Added to the board as well, it would appear there twice. `Status` tracks a task's progress,
+and a feature's section tracks the feature's.
 
 **Filing never blocks, pauses or fails a PR.** If Asana fails, ship without the task and say so.
 
 ## Kinds of ask
 
-- **Task:** a subtask of a feature, on one working board. The usual case.
+- **Task:** a subtask of a feature, and not on a board itself. The usual case.
 - **Feature:** a subtask of an existing initiative, titled `Feature: …`, also added to that
   initiative's board. Anyone may ask. First check for the same scope under this initiative and
   the others, then confirm once, naming the initiative and the closest existing feature. A clear
@@ -60,10 +63,13 @@ for the same piece of work**, one this work would finish. Read a candidate befor
 3. **Same work under the feature.** Once the feature is picked, read its open tasks, including
    those nested under a grouping task. If one covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
-   one cause. Find Flow's board from the Flow initiative, as "Pick the board" says, and go through
-   its tasks, open or completed in the last 90 days. No board of its own found: go through the
-   tasks under the Flow initiative's features instead, completed features and nested tasks included,
-   and say in the reply that the check was partial. Titles rarely name the cause, so read the likely ones' descriptions and comments.
+   one cause. Go through both of these, open or completed in the last 90 days:
+   - the tasks under every feature of the Flow initiative, completed features and tasks nested
+     deeper included. A board's task list leaves these out
+   - the tasks on Flow's own board, where older ones sit without a feature. Find it from the Flow
+     initiative, as "Pick the board" says. None found: say in the reply that the check was partial
+
+   Titles rarely name the cause, so read the likely ones' descriptions and comments.
    - Open match: comment the new case on it.
    - Completed match: a regression. Create a new task and link the old one.
 
@@ -73,9 +79,10 @@ links as they are, ship the PR, and ask which one is right.
 **On a match** (not a revert), use that task and create nothing. Then:
 
 - It has no parent: put it under the right feature. Keep a parent it already has.
-- It isn't on an initiative's board: add it to the right one. Leave it on its current boards.
+- Leave it on the boards it is already on, and don't add it to another.
 - Fill `Initiative`, `Planner`, `Slack URL` and assignee only where blank. Never replace a value.
-- Its feature isn't on the board: add it, as "The feature goes on the board too" says.
+- Its feature isn't on its board: add it, as "The feature goes on the board" says. Do this before
+  filling fields.
 - It is Done: reopen it only if this work is a regression of it. Otherwise just link it.
 
 A search filter on `Initiative` is silently ignored and returns unrelated tasks. To find an
@@ -119,16 +126,17 @@ says when an initiative has its own board.
   always-on agent that stops running is about always-on agents.
 - **Two features still fit equally well:** file under the best guess, then ask one question.
 - **The feature a row names doesn't exist:** file under `Feature: Miscellaneous` for now and
-  propose the feature. Once someone confirms, create it and move the task. For the rows that name
-  the bug's own initiative, propose it there.
+  propose the feature. Once someone confirms, create it, add it to its board, move the task under it,
+  and fill in the fields that board adds, such as `Layer`. For the rows that name the bug's own
+  initiative, propose it there.
 - **The requester named a feature that looks wrong:** file under the better fit and say why.
 - **The work belongs to an initiative but sits under `Feature: Miscellaneous` for now:** its
-  board and `Initiative` are still those of the initiative it belongs to.
+  `Initiative` is still the one it belongs to. Until it moves, it shows on the Miscellaneous board.
 
 ## Pick the board
 
-Use the initiative the work belongs to. That is usually the feature's initiative, but not when the
-task is only parked under `Feature: Miscellaneous`.
+This is the board the **feature** goes on: the board of the initiative the feature is under. The task
+shows there through its feature.
 
 An initiative with its own board says so in its Roadmap description, on a line of its own:
 `Board: <link to the board>`. Read the description live every time, and use the first step that gives
@@ -158,13 +166,13 @@ link.
 
 An initiative **has its own board** when step 1 or 2 gives one other than Miscellaneous. For the bug
 table, it also counts as having one when it has a `Board:` line you couldn't use, several boards fit,
-or the search failed. The bug then keeps its real initiative, even while its task sits on the
+or the search failed. The bug then keeps its real initiative, even while its feature sits on the
 Miscellaneous board.
 
 Never stop to ask which board to use, and never add the `Board:` line yourself: a person does that.
 
-A task on the Miscellaneous board still gets its real feature and `Initiative`. Never put a new
-task on Unified CM Tasks: it is being retired.
+A feature on the Miscellaneous board keeps its real initiative, and so do its tasks. Never put
+anything new on Unified CM Tasks: it is being retired.
 
 ## Fields
 
@@ -177,7 +185,8 @@ task on Unified CM Tasks: it is being retired.
 | Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
 
 Some boards, such as Flow Product and Casper Product, also have `Layer` and `Improvement/Feature`. Fill
-them in wherever the board has them:
+them in wherever the feature's board has them. An older task on two boards can show each twice: set the
+ones from its feature's board.
 
 - **Layer:** Agent when the change is in how the AI answers or acts (prompts, tools, the agent
   backend). Product when it is in the screens, the Slack or Telegram bot, or an API or web app
@@ -190,7 +199,7 @@ Leave every other field alone. PMs set Urgency Score. Casper Product's old `PM` 
 used: set `Planner`.
 
 **Options go by name.** Asana wants an option's ID, and the same option has a different ID on each
-board. Read the board's fields before filing, asking for each field's type and its options' names,
+board. Read the fields of the feature's board before filing, asking for each field's type and its options' names,
 IDs and whether they are enabled. For each value you want to set, use the ID of the one enabled option
 with that exact name, ignoring case. Never pick the closest one, create an option, or reuse an ID from
 memory or another board.
@@ -202,35 +211,36 @@ memory or another board.
   keeps the value it already has, and stays blank if it had none.
 - Name every field you left out, and why, in the reply.
 
-**Order of calls.** Asana accepts a board's fields only once the task is on that board:
+**Order of calls.** A task gets its fields from the board its feature is on, so the feature goes first:
 
-1. Create the task with `parent` = the feature, plus its title, description and assignee.
-2. Add it to the board, in the section from "Status".
+1. Put the feature on its board, if it isn't there (next).
+2. Create the task with `parent` = the feature, plus its title, description and assignee. Don't add
+   it to any board.
 3. Set the fields.
-4. Put its feature on the board, if it isn't there (next).
 
-If a later call fails, retry that call. Never create the task again.
+If a later call fails, retry that call. Never create the task again. If step 1 keeps failing, create
+the task anyway, set the fields it has, and say which are missing.
 
-**The feature goes on the board too.** Being under an initiative on Roadmap doesn't put a feature on
-that initiative's board. When you create a task, or match an existing one, read its feature's boards.
-If the feature isn't on its own initiative's board, add it, without asking. Skip this for a revert,
-and when you are only changing a task's status or marking that coding started.
+**The feature goes on the board.** Being under an initiative on Roadmap doesn't put a feature on that
+initiative's board. When you create a task, or match an existing one, read its feature's boards. If the
+feature isn't on the one "Pick the board" gives, add it, without asking. Skip this for a revert, and
+when you are only changing a task's status, unless the task has no `Status` field.
 
-- Section: In progress when the task is In progress or In Review, otherwise Backlog.
+- Section: In progress when the task is In progress or In Review, otherwise Backlog. Match section
+  names as "Status" says.
 - Fill `Initiative` on the feature if it is blank. Change nothing else on it, `Status` included.
 - The board has no `Initiative` field: add the feature to the board anyway, and fill the field in if
   someone says yes to adding it (next).
-- A feature already on that board stays as it is, in the section it is in.
-- That board is the one "Pick the board" gives for the feature's initiative. When it gives
-  Miscellaneous, the feature goes there too.
-- "Its own initiative" matters for parked tasks: `Feature: Miscellaneous` goes on the Miscellaneous
-  board, even when the task is on Flow Product.
+- A feature already on that board stays in the section it is in. People move features between
+  sections: one can hold many tasks, so one task's progress doesn't say where it belongs.
+- `Feature: Miscellaneous` goes on the Miscellaneous board, even when a task parked under it belongs
+  to Flow.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
 `Slack URL`. If any of the four is missing:
 
-1. File the task with the fields the board has. Keep the thread link in the description.
+1. File the task with the fields it has. Keep the thread link in the description.
 2. **Always ask permission to add the missing ones,** naming the board and the fields: "Security &
    reliability improvements has no Planner or Slack URL field. Can I add them?"
 3. After a yes, add the existing shared fields to the board by the IDs above, then fill them in on
@@ -241,24 +251,27 @@ Never add a field to a board without that yes. No answer means the board stays a
 
 ## Status
 
-| When | Status | Section |
-|---|---|---|
-| Someone asks for a task | Todo | Backlog |
-| Someone, or Casper, starts coding | In progress | In progress |
-| The PR is open | In Review | Being reviewed |
+| When | Status |
+|---|---|
+| Someone asks for a task | Todo |
+| Someone, or Casper, starts coding | In progress |
+| The PR is open | In Review |
 
-- Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
-  In progress. No match: leave the section alone.
-- The Status option has no match: leave the task's current Status as it is, and still move the section.
+- The Status option has no match: leave the task's current Status as it is, and say so.
 - A task that already exists moves forward with the work. When coding starts, move it to
   In progress unless it is already In Review or Done, and fill `Planner` and assignee if blank.
   When the PR opens, move it to In Review unless it is Done or the PR is a revert.
-- A task on no initiative board (only on Unified, for example) has no `Status` field. Add it to the
-  right board first, as "Already filed?" says.
+- **An older task that is on an initiative's board itself** also changes section there, whenever its
+  Status changes: Backlog for Todo, In progress for In progress, Being reviewed for In Review.
+- Read a board's sections live and match by name, ignoring numbers: "1) In progress" is
+  In progress. No match: leave the section alone.
+- A task has no `Status` field when its feature isn't on its board, or when it has no feature. Fix that
+  first, as "On a match" says. If it still has none, because it sits under some other task, leave its
+  Status and say so.
 - "Done" means the task is completed in Asana, or its Status is Done.
 - If coding starts and there is no task, don't create one yet. It is created when the PR is
   about to open, so abandoned work leaves no task behind. If someone asks for a task now, create it.
-- Nothing here moves a task when its PR merges.
+- Nothing here moves or completes a task when its PR merges. A person marks it complete.
 
 ## Title
 
