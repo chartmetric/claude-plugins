@@ -89,15 +89,16 @@ are completed, so open the feature or task you are about to use and check.
 A task goes directly under its feature, even where older tasks are nested deeper.
 
 **Bugs and upkeep.** Use the first row that matches. An open feature is about something when its
-title or description covers it; sharing a product area isn't enough. Flow and Casper are being
-actively built, so their bugs never use the last row.
+title or description covers it; sharing a product area isn't enough. The bug's initiative is the one
+whose title or description covers the thing that is broken. "Pick the board" says when an initiative
+has its own board.
 
 | The bug or upkeep | Goes under |
 |---|---|
-| Is in something an open feature is building or changing, and is major: it breaks the feature, gives wrong or missing results, or blocks a release | That feature |
-| Is minor: cosmetic, or the thing still does its job. It is in something an open feature is building or changing, or anywhere in Flow or Casper | That initiative's `Small bugs & polish` feature |
-| Is major, in Flow or Casper, and no open feature is about it | A new feature for that area under that initiative |
-| Is in something that has been live a long time, and no open feature is about it. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if some initiative covers that part of the product |
+| Is major: it breaks the thing, gives wrong or missing results, is a security hole, or blocks a release. An open feature is about it | That feature |
+| Is major, no open feature is about it, and its initiative has its own board | A new feature for that area under that initiative |
+| Is minor: cosmetic, or the thing still does its job. An open feature is about it, or its initiative has its own board | That initiative's `Small bugs & polish` feature |
+| Anything else, such as something that has been live a long time. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if an initiative with no board of its own covers that part of the product |
 
 **Everything else:**
 
