@@ -174,9 +174,10 @@ memory or another board.
 
 - `multi_enum` fields take a list of option IDs, `enum` fields a single one. If you need two values and
   the field takes one, such as both Layers, set neither.
-- No enabled option has that name, or more than one does: leave that value out. The field keeps the
-  value it already has, and stays blank if it had none.
-- Name every value you left out, and why, in the reply.
+- No enabled option has that name, or more than one does: leave the whole field out of the update, even
+  if another value for it did match, because a partial list could replace what is there. The field
+  keeps the value it already has, and stays blank if it had none.
+- Name every field you left out, and why, in the reply.
 
 **Order of calls.** Asana accepts a board's fields only once the task is on that board:
 
