@@ -137,7 +137,8 @@ task is only parked under `Feature: Miscellaneous`.
 
 Titles on Roadmap start with `Initiative: ` and then these names, and may say more: "Initiative: Casper
 (Internal Coding Agent)" is Casper. If a name here is no longer on Roadmap, it was probably renamed.
-Use its row for the initiative that is clearly the same one, and say so in the reply.
+Use its row for the initiative that is clearly the same one, and say so in the reply. If it isn't
+clear, treat the initiative as "Any other", and ask in the reply which board it belongs on.
 
 A task on the Miscellaneous board still gets its real feature and `Initiative`. Never put a new
 task on Unified CM Tasks: it is being retired.
@@ -167,10 +168,15 @@ used: set `Planner`.
 
 **Options go by name.** Asana wants an option's ID, and the same option has a different ID on each
 board. Read the board's fields before filing, asking for each field's type and its options' names,
-IDs and whether they are enabled. Then use the ID of the enabled option with that exact name,
-ignoring case. `multi_enum` fields take a list of option IDs, `enum` fields a single one. If no option
-has that name, leave the field blank and name the missing option in the reply. Never pick the
-closest one, create an option, or reuse an ID from memory or another board.
+IDs and whether they are enabled. For each value you want to set, use the ID of the one enabled option
+with that exact name, ignoring case. Never pick the closest one, create an option, or reuse an ID from
+memory or another board.
+
+- `multi_enum` fields take a list of option IDs, `enum` fields a single one. If you need two values and
+  the field takes one, such as both Layers, set neither.
+- No enabled option has that name, or more than one does: leave that value out. The field keeps the
+  value it already has, and stays blank if it had none.
+- Name every value you left out, and why, in the reply.
 
 **Order of calls.** Asana accepts a board's fields only once the task is on that board:
 
@@ -217,6 +223,7 @@ Never add a field to a board without that yes. No answer means the board stays a
 
 - Read the board's sections live and match by name, ignoring numbers: "1) In progress" is
   In progress. No match: leave the section alone.
+- The Status option has no match: leave the task's current Status as it is, and still move the section.
 - A task that already exists moves forward with the work. When coding starts, move it to
   In progress unless it is already In Review or Done, and fill `Planner` and assignee if blank.
   When the PR opens, move it to In Review unless it is Done or the PR is a revert.
