@@ -60,8 +60,10 @@ for the same piece of work**, one this work would finish. Read a candidate befor
 3. **Same work under the feature.** Once the feature is picked, read its open tasks, including
    those nested under a grouping task. If one covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
-   one cause. Go through Flow Product's tasks, open or completed in the last 90 days. Titles
-   rarely name the cause, so read the likely ones' descriptions and comments.
+   one cause. Find Flow's board from the Flow initiative, as "Pick the board" says, and go through
+   its tasks, open or completed in the last 90 days. No board of its own found: go through the
+   tasks under the Flow initiative's features instead, completed features and nested tasks included,
+   and say in the reply that the check was partial. Titles rarely name the cause, so read the likely ones' descriptions and comments.
    - Open match: comment the new case on it.
    - Completed match: a regression. Create a new task and link the old one.
 
@@ -131,23 +133,31 @@ An initiative with its own board says so in its Roadmap description, on a line o
 a board:
 
 1. **The link.** Read `html_notes`, because Asana can show the link as just the board's name. The
-   board's ID is the number after `/project/` in the link, or after `/0/` in an older one. Only a
-   `Board:` line counts, not other links in the description. Go to step 2 if there is no such line,
-   if two of them name different boards, or if the board is archived or won't open.
+   board's ID is the number after `/project/` in the link, or after `/0/` in an older one. Only
+   `Board:` lines count, not other links in the description. Use the link only if those lines, taken
+   together, link to exactly one board, and that board opens, isn't archived, and isn't Roadmap or
+   Unified CM Tasks. In every other case, such as no line, no link on it, a link to something else, or
+   links to two boards, go to step 2.
 2. **The name.** Search Asana's projects for each main word of the initiative's name, one word at a
    time: a whole phrase often finds nothing. A board fits only if its name is clearly about this
-   initiative, it isn't archived, and it has all four standard fields (see "Fields"): older boards
-   with similar names lack some. A board shared by several initiatives, such as "Onesheet & Mobile,
-   etc.. board", fits each of them. Exactly one fits: use it. Say in the reply that you matched it by
-   name, and give the line the initiative should have: `Board: <link>`.
-3. **Neither,** or the search failed. Use the Miscellaneous board (`1221814524417399`), and say in
-   the reply that no board was found for the initiative.
+   initiative, it isn't archived, it isn't Roadmap or Unified CM Tasks, and it has all four standard
+   fields (see "Fields"): older boards with similar names lack some. A board shared by several
+   initiatives, such as "Onesheet & Mobile, etc.. board", fits each of them. Exactly one fits: use it.
+   Say in the reply that you matched it by name, and give the line the initiative should have:
+   `Board: <link>`.
+3. **Neither:** no board fits, several do, or the search failed. Use the Miscellaneous board
+   (`1221814524417399`), and say which of these happened in the reply, naming the boards if several fit.
 
 If you couldn't use a `Board:` line the initiative already has, the reply also says what is wrong with
 it, and that the right line should replace it.
 
 `Initiative: Miscellaneous` always uses the Miscellaneous board: skip the steps, and don't ask for a
-link. An initiative **has its own board** when step 1 or 2 gives one other than Miscellaneous.
+link.
+
+An initiative **has its own board** when step 1 or 2 gives one other than Miscellaneous. For the bug
+table, it also counts as having one when it has a `Board:` line you couldn't use, several boards fit,
+or the search failed. The bug then keeps its real initiative, even while its task sits on the
+Miscellaneous board.
 
 Never stop to ask which board to use, and never add the `Board:` line yourself: a person does that.
 
