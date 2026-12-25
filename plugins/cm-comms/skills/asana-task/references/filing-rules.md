@@ -65,7 +65,7 @@ for the same piece of work**, one this work would finish. Read a candidate befor
 3. **Same work under the feature.** Once the feature is picked, read its open tasks, including
    those nested under a grouping task. If one covers this work, comment the new case or PR on it.
 4. **Flow issues: same root cause.** Flow is AI-driven, so different-looking reports often share
-   one cause. Go through both of these, open or completed in the last 90 days:
+   one cause. Go through all of these, open or completed in the last 90 days:
    - the tasks under every feature of the Flow initiative, completed features and tasks nested
      deeper included. A board's task list leaves these out
    - the tasks parked under `Feature: Miscellaneous` that are about Flow, whatever their fields say
@@ -114,9 +114,9 @@ says when an initiative has its own board.
 
 | The bug or upkeep | Goes under |
 |---|---|
-| Is major: it breaks the thing, gives wrong or missing results, is a security hole, or blocks a release. An open feature is about it | That feature |
+| Is major: it breaks the thing, gives wrong or missing results, tells people something untrue (even in a status line), is a security hole, or blocks a release. An open feature is about it | That feature |
 | Is major, no open feature is about it, and its initiative has its own board, or it is a security hole in a product that has an initiative | A new feature for that area under that initiative |
-| Is minor: cosmetic, or the thing still does its job. Telling people something untrue is major, even in a status line. An open feature is about it, or its initiative has its own board | That initiative's `Small bugs & polish` feature |
+| Is minor: cosmetic, or the thing still does its job. An open feature is about it, or its initiative has its own board | That initiative's `Small bugs & polish` feature |
 | Anything else, such as something that has been live a long time and that no open feature is about. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if an initiative with no board of its own covers that part of the product |
 
 **Everything else:**
@@ -242,8 +242,9 @@ when you are only changing a task's status, unless the task has no `Status` fiel
   someone says yes to adding it (next).
 - A feature already on that board stays in the section it is in. People move features between
   sections: one can hold many tasks, so one task's progress doesn't say where it belongs.
-- `Feature: Miscellaneous` goes on the Miscellaneous board, always in Backlog, even when a task parked
-  under it belongs to Flow.
+- `Feature: Miscellaneous` goes on the Miscellaneous board, even when a task parked under it
+  belongs to Flow. Add it to Backlog whatever the task's status. Like any feature already on its board,
+  it isn't moved after that.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
@@ -268,7 +269,7 @@ Never add a field to a board without that yes. No answer means the board stays a
 
 - The Status option has no match: leave the task's current Status as it is, and say so.
 - A task that already exists moves forward with the work. When coding starts, move it to
-  In progress unless it is already In Review or Done, and fill `Planner` and assignee if blank.
+  In progress unless it is already In Review or Done, and fill the blank fields "On a match" lists.
   When the PR opens, move it to In Review unless it is Done or the PR is a revert.
 - **An older task that is on an initiative's board itself** also changes section there, whenever its
   Status changes: Backlog for Todo, In progress for In progress, Being reviewed for In Review.

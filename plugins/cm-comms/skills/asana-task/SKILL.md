@@ -56,7 +56,7 @@ Take these from the message, the args and the session:
 
 1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
    task: update it as the rules say, its feature's board included, then go to step 6. A revert only
-   gets a comment.
+   adds a comment to it, and links it in the revert PR's body.
 2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
 3. **Pick the feature's board** from the initiative the feature is under. The task itself goes on no
    board. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
@@ -80,7 +80,7 @@ Take these from the message, the args and the session:
    with `add_custom_fields`, then fill them in on the task.
 
 **Only a status change** ("I'm starting on this task"): update the task as "Status" in the rules
-says, blank assignee and Planner included, and stop. Leave its feature alone, unless the task has no
+says, blank fields included, and stop. Leave its feature alone, unless the task has no
 `Status` field.
 
 **A new feature or a hierarchy fix:** follow "Kinds of ask" in the rules. Confirm a new feature
