@@ -24,7 +24,8 @@ and a feature's section tracks the feature's.
 - **Feature:** a subtask of an existing initiative, titled `Feature: …`, also added to that
   initiative's board. Anyone may ask. First check for the same scope under this initiative and
   the others, then confirm once, naming the initiative and the closest existing feature. A clear
-  yes to that question, in any earlier reply, is the confirmation: don't ask again.
+  yes to that question, in any earlier reply, is the confirmation: don't ask again. Give it a short
+  description of its scope and fill `Initiative`. Leave the rest blank.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
   Create nothing.
 
@@ -41,8 +42,9 @@ for the same piece of work**, one this work would finish. Read a candidate befor
 - A broad task that groups others, such as "Migrate the web app to the design system", is not a
   match for one piece of it.
 
-1. **Same PR, thread or issue.** Search every board, Unified CM Tasks included, open and
-   completed.
+1. **Same PR, thread or issue.** Search all of Asana, open and completed: every board, Unified CM
+   Tasks included, and tasks on no board. Don't limit the search to a board, because most tasks are
+   only nested under their feature.
    - PR: use the `app.asana.com` task link in its body. Otherwise search task text for the PR URL.
    - Slack thread: people save either the root message's link or a reply's link, and both carry
      the root's number: `p1776461959149649` in a root link, `thread_ts=1776461959.149649` in a
@@ -66,8 +68,13 @@ for the same piece of work**, one this work would finish. Read a candidate befor
    one cause. Go through both of these, open or completed in the last 90 days:
    - the tasks under every feature of the Flow initiative, completed features and tasks nested
      deeper included. A board's task list leaves these out
+   - the tasks parked under `Feature: Miscellaneous` that are about Flow, whatever their fields say
    - the tasks on Flow's own board, where older ones sit without a feature. Find it from the Flow
      initiative, as "Pick the board" says. None found: say in the reply that the check was partial
+
+   To list a feature's tasks with their dates in one call, read the feature with `opt_fields` set to
+   `subtasks.name,subtasks.completed_at,subtasks.num_subtasks` and the tool's own subtask list turned
+   off (`include_subtasks: false`), or only names come back. Open any task that has subtasks.
 
    Titles rarely name the cause, so read the likely ones' descriptions and comments.
    - Open match: comment the new case on it.
@@ -80,7 +87,8 @@ links as they are, ship the PR, and ask which one is right.
 
 - It has no parent: put it under the right feature. Keep a parent it already has.
 - Leave it on the boards it is already on, and don't add it to another.
-- Fill `Initiative`, `Planner`, `Slack URL` and assignee only where blank. Never replace a value.
+- Fill `Initiative`, `Planner`, `Slack URL`, assignee, and `Layer` and `Improvement/Feature` where it
+  has them, only where blank. Never replace a value.
 - Its feature isn't on its board: add it, as "The feature goes on the board" says. Do this before
   filling fields.
 - It is Done: reopen it only if this work is a regression of it. Otherwise just link it.
@@ -93,7 +101,7 @@ initiative's tasks, walk initiative → features → tasks.
 Read Roadmap (`1221039028131165`) live every time: its top-level tasks are the initiatives, and
 their subtasks are the features. Never use a saved list. Skip completed features and
 `Initiative: Security phase 1`, which is an incident tracker. A list of subtasks doesn't show which
-are completed, so open the feature or task you are about to use and check.
+are completed unless you ask for it, so check the feature or task you are about to use.
 
 A task goes directly under its feature, even where older tasks are nested deeper.
 
@@ -107,9 +115,9 @@ says when an initiative has its own board.
 | The bug or upkeep | Goes under |
 |---|---|
 | Is major: it breaks the thing, gives wrong or missing results, is a security hole, or blocks a release. An open feature is about it | That feature |
-| Is major, no open feature is about it, and its initiative has its own board | A new feature for that area under that initiative |
-| Is minor: cosmetic, or the thing still does its job. An open feature is about it, or its initiative has its own board | That initiative's `Small bugs & polish` feature |
-| Anything else, such as something that has been live a long time. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if an initiative with no board of its own covers that part of the product |
+| Is major, no open feature is about it, and its initiative has its own board, or it is a security hole in a product that has an initiative | A new feature for that area under that initiative |
+| Is minor: cosmetic, or the thing still does its job. Telling people something untrue is major, even in a status line. An open feature is about it, or its initiative has its own board | That initiative's `Small bugs & polish` feature |
+| Anything else, such as something that has been live a long time and that no open feature is about. Includes cleanup and speed work where nothing was wrong for users | A maintenance feature for that area under `Initiative: Miscellaneous`, such as `Artist page bugs and polish`. Board and `Initiative` are Miscellaneous too, even if an initiative with no board of its own covers that part of the product |
 
 **Everything else:**
 
@@ -117,7 +125,7 @@ says when an initiative has its own board.
 |---|---|
 | One feature clearly fits | File there |
 | It rebuilds something that exists | File under the current feature, then propose a "v2" feature |
-| Nothing fits | File under `Feature: Miscellaneous`, in `Initiative: Miscellaneous`, and say so |
+| Nothing fits | File under `Feature: Miscellaneous` and say so. The task's `Initiative` is the one the work belongs to, or Miscellaneous if it belongs to none |
 
 **For both:**
 
@@ -218,8 +226,9 @@ memory or another board.
    it to any board.
 3. Set the fields.
 
-If a later call fails, retry that call. Never create the task again. If step 1 keeps failing, create
-the task anyway, set the fields it has, and say which are missing.
+If a later call fails, retry that call. Never create the task again. If step 1 keeps failing or is
+refused, carry on: create the task, or keep the one you matched, then read it back to see which fields
+it has, set those, and say which are missing.
 
 **The feature goes on the board.** Being under an initiative on Roadmap doesn't put a feature on that
 initiative's board. When you create a task, or match an existing one, read its feature's boards. If the
@@ -233,8 +242,8 @@ when you are only changing a task's status, unless the task has no `Status` fiel
   someone says yes to adding it (next).
 - A feature already on that board stays in the section it is in. People move features between
   sections: one can hold many tasks, so one task's progress doesn't say where it belongs.
-- `Feature: Miscellaneous` goes on the Miscellaneous board, even when a task parked under it belongs
-  to Flow.
+- `Feature: Miscellaneous` goes on the Miscellaneous board, always in Backlog, even when a task parked
+  under it belongs to Flow.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
 
 **A board missing standard fields.** Every board should have `Initiative`, `Status`, `Planner` and
@@ -265,7 +274,7 @@ Never add a field to a board without that yes. No answer means the board stays a
   Status changes: Backlog for Todo, In progress for In progress, Being reviewed for In Review.
 - Read a board's sections live and match by name, ignoring numbers: "1) In progress" is
   In progress. No match: leave the section alone.
-- A task has no `Status` field when its feature isn't on its board, or when it has no feature. Fix that
+- A task with no `Status` field usually has no feature, or its feature isn't on its board. Fix that
   first, as "On a match" says. If it still has none, because it sits under some other task, leave its
   Status and say so.
 - "Done" means the task is completed in Asana, or its Status is Done.
@@ -320,7 +329,7 @@ Link labels describe the target. Never use a bare "PR #97".
 
 **The PR body** carries exactly one `app.asana.com` link, to the task that PR implements:
 `Asana: [<task title>](<task URL>)`. Asana attaches the PR to every task linked there, so don't
-list related tasks in it.
+list related tasks in it. A revert PR links the original PR's task.
 
 ## When to ask
 
