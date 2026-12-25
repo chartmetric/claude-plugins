@@ -92,8 +92,10 @@ A task goes directly under its feature, even where older tasks are nested deeper
 
 **Bugs and upkeep.** Use the first row that matches. An open feature is about something when its
 title or description covers it; sharing a product area isn't enough. The bug's initiative is the one
-whose title or description covers the thing that is broken. "Pick the board" says when an initiative
-has its own board.
+whose title or description covers the thing that is broken. A security hole in a product stays with
+that product's initiative: a private onesheet that anyone can open is Onesheet's. Security &
+Reliability takes the ones in no single product, such as login or infrastructure. "Pick the board"
+says when an initiative has its own board.
 
 | The bug or upkeep | Goes under |
 |---|---|
