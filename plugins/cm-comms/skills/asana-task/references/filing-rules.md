@@ -33,9 +33,13 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
   yes to that question, in any earlier reply, is the confirmation: don't ask again. Give it a short
   description of its scope and fill `Initiative`. Leave the rest blank.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
-  Create nothing. When someone says a standalone bug blocks a release, put it under that feature and
-  take it off the board. When a bug under a feature no longer blocks it, take it out from under the
-  feature and add it to the board.
+  Create nothing. Two of these move a bug:
+  - someone says a standalone bug blocks a release: make sure the feature is on its board, set the bug's
+    parent to the feature, then take the bug off the board
+  - a bug under a feature no longer blocks it: add it to the board, in the section that matches its
+    Status, then remove its parent
+
+  Then read the bug back, and restore any field value the move dropped.
 
 Never create or edit an initiative. Never rewrite the description of an initiative or a
 feature, or of any task that already exists: images in it are lost. Add a comment instead.
@@ -78,10 +82,11 @@ for the same piece of work**, one this work would finish. Read a candidate befor
    one cause. Go through all of these, open or completed in the last 90 days:
    - the tasks under every feature of the Flow initiative, completed features and tasks nested
      deeper included. A board's task list leaves these out
-   - the tasks parked under `Feature: Miscellaneous` that are about Flow, whatever their fields say
+   - the tasks about Flow under `Feature: Miscellaneous` or standalone on the Miscellaneous board,
+     whatever their fields say
    - the tasks on Flow's own board, where standalone bugs sit. Find it from the Flow initiative, as
-     "Pick the board" says. None found: read the Miscellaneous board instead, and say in the reply that
-     the check was partial
+     "Pick the board" says. None found: say in the reply that the check
+     was partial
 
    To list a feature's tasks with their dates in one call, read the feature with `opt_fields` set to
    `subtasks.name,subtasks.completed_at,subtasks.num_subtasks` and the tool's own subtask list turned
@@ -97,8 +102,8 @@ links as they are, ship the PR, and ask which one is right.
 **On a match** (not a revert), use that task and create nothing. Then:
 
 - It has a parent: keep it, even for a bug that would now be standalone.
-- It has no parent: a bug or upkeep that blocks no release stays that way, and any other task goes under
-  the right feature.
+- It has no parent: a bug or upkeep that blocks no release stays that way. One that does block a release
+  moves as "Hierarchy fix" says, and any other task goes under the right feature.
 - Leave it on the boards it is already on. Add it to another only when it is a standalone bug that isn't
   on the board "Pick the board" gives.
 - Fill `Initiative`, `Planner`, `Slack URL`, assignee, and `Layer` and `Improvement/Feature` where it
@@ -134,11 +139,15 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
   doesn't block it.
 - **A feature that is already live, or never ends, has no release to block.** `Feature: Answer Quality,
   Citations & Trust` is ongoing work, so a wrong Flow answer is standalone.
-- **You can't tell:** make it standalone, and ask whether it blocks that feature.
+- **No sign that it blocks one:** it is standalone, and there is nothing to ask. Asana doesn't record
+  whether a feature is released, so look for a sign: someone mentions a launch, or the broken part is
+  what the feature is still building.
+- **There is a sign, but you can't tell:** make it standalone, and ask whether it blocks that feature.
 - **The initiative it belongs to** is the one whose title or description, or a feature's, covers the thing
-  that is broken. None does: `Initiative: Miscellaneous`. A security hole in a product stays with that
+  that is broken. None does: `Initiative: Miscellaneous`. A bug someone hit in Flow belongs to Flow's
+  initiative, wherever the fix lands. A security hole in a product stays with that
   product's initiative: a private onesheet that anyone can open is Onesheet's. Security & Reliability
-  takes the ones in no single product, such as login or infrastructure.
+  takes the security holes in no single product, such as login or infrastructure.
 - Never create or propose a feature just to hold bugs, such as "Small bugs & polish".
 
 **Everything else:**
@@ -147,7 +156,7 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
 |---|---|
 | One feature clearly fits | File there |
 | It rebuilds something that exists | File under the current feature, then propose a "v2" feature |
-| Nothing fits | File under `Feature: Miscellaneous` and say so. The task's `Initiative` is the one the work belongs to, or Miscellaneous if it belongs to none |
+| Nothing fits | File under `Feature: Miscellaneous` and say so. If the work belongs to an initiative, propose a feature there. The task's `Initiative` is the one the work belongs to, or Miscellaneous if it belongs to none |
 
 - **Choose by what is wrong or changing, not by where it was noticed.** Flow having no TikTok
   video data is about answer quality, even when it was noticed in a scheduled digest. An
@@ -208,8 +217,8 @@ anything new on Unified CM Tasks: it is being retired.
 | Slack URL (text) | `1206132751421626` | The thread's link. Leave out when there is none |
 
 Some boards, such as Flow Product and Casper Product, also have `Layer` and `Improvement/Feature`. Fill
-them in wherever the board has them. An older task on two boards can show each twice: set the
-ones from its feature's board.
+them in wherever the board has them. A task on two boards can show each twice: set the
+ones from the board "Pick the board" gives.
 
 - **Layer:** Agent when the change is in how the AI answers or acts (prompts, tools, the agent
   backend). Product when it is in the screens, the Slack or Telegram bot, or an API or web app
@@ -302,7 +311,7 @@ Never add a field to a board without that yes. No answer means the board stays a
 
 - The Status option has no match: leave the task's current Status as it is, and say so.
 - **Section, for a standalone bug,** and for an older task that is on an initiative's board itself: set
-  it whenever you set the Status. Backlog for Todo, In progress for In progress, Being reviewed for
+  it whenever you set the Status or add it to a board. Backlog for Todo, In progress for In progress, Being reviewed for
   In Review.
 - A task that already exists moves forward with the work. When coding starts, move it to
   In progress unless it is already In Review or Done, and fill the blank fields "On a match" lists.

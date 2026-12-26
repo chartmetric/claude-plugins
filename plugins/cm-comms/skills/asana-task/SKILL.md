@@ -58,7 +58,7 @@ Take these from the message, the args and the session:
    task: update it as the rules say, its feature's board included, then go to step 6. A revert only
    adds a comment to it, and links it in the revert PR's body.
 2. **Pick the place** from the live Roadmap: under a feature, or standalone for a bug or upkeep that
-   blocks no release. Then check the open tasks there for the same work.
+   blocks no release. Then check the open tasks there for the same work, before creating anything.
 3. **Pick the board** for the feature or the standalone bug. A task under a feature goes on no board
    itself. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
    To match by name, use `mcp__claude_ai_Asana__search_objects` (`resource_type: "project"`), then
@@ -159,7 +159,7 @@ never `slack_send_message`. The user reviews and sends it.
 
 ```
 Created Asana task(s):
-• <Short title>: <permalink_url> (under <Feature>, <Initiative>)
+• <Short title>: <permalink_url> (under <Feature>, <Initiative>; for a standalone bug: on <Board>, <Initiative>)
 ```
 
 For a match, start with "Already tracked in Asana:" instead. Use `permalink_url` from the tool's
