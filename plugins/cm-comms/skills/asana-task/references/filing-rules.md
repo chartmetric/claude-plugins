@@ -34,10 +34,10 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
   yes to that question from anyone, in any earlier reply, is the confirmation: don't ask again. Give it a short
   description of its scope and fill `Initiative`. Leave the rest blank.
   - It goes in the board's Backlog. A bug-fixes feature goes on no board (see "Pick the place").
-  - **A bug-fixes feature,** such as "Bugs and improvements": the question asks whether they really want
-    one on Roadmap, and says what it changes. "Bugs already get their own row on Casper Product. This
-    feature would only group them on Roadmap, under the Casper initiative. Do you really want to create
-    it?" The request itself is never the yes, however clear it was.
+  - **A bug-fixes feature,** such as "Bugs and improvements": the question says it isn't
+    recommended and why, then asks whether they really want one on Roadmap. "I don't recommend a feature
+    just for bugs. They already get their own row on Casper Product, where they are ranked against
+    features, and this would only group them on Roadmap. Do you still want to create it?" Recommend no. The request itself is never the yes, however clear it was.
   - No initiative fits: create nothing, and ask which initiative it belongs to.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
   Create nothing. Two of these move a bug:
