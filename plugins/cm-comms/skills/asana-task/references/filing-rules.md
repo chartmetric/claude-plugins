@@ -33,6 +33,8 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
   the others, then confirm once, naming the initiative and the closest existing feature. A clear
   yes to that question, in any earlier reply, is the confirmation: don't ask again. Give it a short
   description of its scope and fill `Initiative`. Leave the rest blank.
+  - It goes in the board's Backlog. A bug-fixes feature goes on no board (see "Pick the place").
+  - No initiative fits: create nothing, and ask which initiative it belongs to.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
   Create nothing. Two of these move a bug:
   - someone says a standalone bug blocks a release: make sure the feature is on its board, set the bug's
@@ -158,7 +160,7 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
   the title covers it too, such as "Bugs and maintenance". Several fit: use none, and say so.
 - It only groups the bugs on Roadmap. The bugs are the rows on the working board, so never add the
   bug-fixes feature itself to a working board or move its section: each bug would show there twice.
-- Never create or propose a bug-fixes feature. When there is none, a standalone bug has no parent.
+- Never propose a bug-fixes feature, and create one only when a person asks for it. When there is none, a standalone bug has no parent.
 
 **Everything else:**
 
