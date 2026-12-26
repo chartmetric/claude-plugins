@@ -31,9 +31,13 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
 - **Feature:** a subtask of an existing initiative, titled `Feature: …`, also added to that
   initiative's board. Anyone may ask. First check for the same scope under this initiative and
   the others, then confirm once, naming the initiative and the closest existing feature. A clear
-  yes to that question, in any earlier reply, is the confirmation: don't ask again. Give it a short
+  yes to that question from anyone, in any earlier reply, is the confirmation: don't ask again. Give it a short
   description of its scope and fill `Initiative`. Leave the rest blank.
   - It goes in the board's Backlog. A bug-fixes feature goes on no board (see "Pick the place").
+  - **A bug-fixes feature,** such as "Bugs and improvements": the question asks whether they really want
+    one on Roadmap, and says what it changes. "Bugs already get their own row on Casper Product. This
+    feature would only group them on Roadmap, under the Casper initiative. Do you really want to create
+    it?" The request itself is never the yes, however clear it was.
   - No initiative fits: create nothing, and ask which initiative it belongs to.
 - **Hierarchy fix:** move a task or feature to another parent. Read its current parents first.
   Create nothing. Two of these move a bug:
@@ -157,10 +161,11 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
 - **A bug-fixes feature** is an open feature, under the bug's own initiative on Roadmap, whose title says
   it holds that initiative's bugs in general, such as `Feature: Bug fixes` or `Feature: Bugs`. One about
   a single area isn't, such as `Feature: Billing & API Authorisation Fixes`. Upkeep goes there only if
-  the title covers it too, such as "Bugs and maintenance". Several fit: use none, and say so.
+  the title covers it too, such as "Bugs and improvements". Several fit: use none, and say so.
 - It only groups the bugs on Roadmap. The bugs are the rows on the working board, so never add the
   bug-fixes feature itself to a working board or move its section: each bug would show there twice.
-- Never propose a bug-fixes feature, and create one only when a person asks for it. When there is none, a standalone bug has no parent.
+- Never propose a bug-fixes feature, and create one only when a person asks for it and then confirms (see "Kinds of
+  ask"). When there is none, a standalone bug has no parent.
 
 **Everything else:**
 
