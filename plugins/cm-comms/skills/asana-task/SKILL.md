@@ -54,18 +54,20 @@ Take these from the message, the args and the session:
 
 ## Workflow
 
-1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
-   task: update it as the rules say, its feature's board included, then go to step 6. A revert only
+1. **Already filed?** Run checks 1 and 2 in the rules. On a match here or in step 4, use that
+   task: update it as the rules say, its feature's board included, then go to step 7. A revert only
    adds a comment to it, and links it in the revert PR's body.
 2. **Pick the place** from the live Roadmap: under a feature, or standalone for a bug or upkeep that
-   blocks no release. Then check the open tasks there for the same work, before creating anything.
+   blocks no release.
 3. **Pick the board** for the feature or the standalone bug. A task under a feature goes on no board
    itself. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
    To match by name, use `mcp__claude_ai_Asana__search_objects` (`resource_type: "project"`), then
    `mcp__claude_ai_Asana__get_project` for each candidate's fields.
-4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
+4. **Same work there?** Run check 3 in the rules on that place, then check 4 for a Flow issue. Create
+   nothing before both are done.
+5. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open.
-5. **Create,** in the rules' order of calls. A standalone bug: `mcp__claude_ai_Asana__create_tasks` with
+6. **Create,** in the rules' order of calls. A standalone bug: `mcp__claude_ai_Asana__create_tasks` with
    `project_id`, `section_id`, `name`, `html_notes`, `assignee` and `followers`, and no `parent`, then the
    `custom_fields` call below. A task under a feature:
    - The feature, if it isn't on its board yet: `mcp__claude_ai_Asana__update_tasks` with
@@ -77,8 +79,8 @@ Take these from the message, the args and the session:
      option IDs from `mcp__claude_ai_Asana__get_project` with `opt_fields` set to
      `custom_field_settings.custom_field.name`, `….resource_subtype`, `….enum_options.name` and
      `….enum_options.enabled`.
-6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
-7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
+7. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
+8. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
    fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
    with `add_custom_fields`, then fill them in on the task.
 

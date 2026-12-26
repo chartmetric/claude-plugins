@@ -104,7 +104,7 @@ links as they are, ship the PR, and ask which one is right.
 - It has a parent: keep it, even for a bug that would now be standalone.
 - It has no parent: a bug or upkeep that blocks no release stays that way. One that does block a release
   moves as "Hierarchy fix" says, and any other task goes under the right feature.
-- Leave it on the boards it is already on. Add it to another only when it is a standalone bug that isn't
+- Leave it on the boards it is already on, unless it just moved under a feature it blocks. Add it to another only when it is a standalone bug that isn't
   on the board "Pick the board" gives.
 - Fill `Initiative`, `Planner`, `Slack URL`, assignee, and `Layer` and `Improvement/Feature` where it
   has them, only where blank. Never replace a value.
