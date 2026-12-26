@@ -74,19 +74,51 @@ Priority order:
 
 ### 5. Asana task link
 
-Priority order:
+One task per piece of work, not one per PR. First group the PRs by piece of work: a stack is one
+piece, and so are PRs for the same work in several repos. PRs with different owners, or that belong
+to different features, are separate pieces. Then, for each piece, stop at the first that applies:
 
-1. An Asana task already linked in the session/thread → use it.
-2. Otherwise, run the `asana-task` skill with the Slack thread URL from step 4, and tell it to skip its own PR-body patch (the injection below covers it). It creates the task on Unified CM Tasks, fills custom fields, and drafts a reply in the thread for the user to send. Confirm assignee/engineer with the user if not obvious (default both to the current user for self-driven session work).
+1. **It needs no task** (see "PRs that need no task" in `asana-task`'s rules) → skip this step and
+   say so.
+2. **It is a revert** → link the original PR's task, comment there that the work was reverted, and
+   change nothing else on it.
+3. **A PR in the piece already links a task** → read the task. If it is for this same work, use it for
+   the whole piece. If the PRs link different tasks and reading them doesn't settle it, leave every
+   link and task as it is, carry on shipping, and ask the user which one is right. For a stack, look
+   at the PR below, which may have merged already:
 
-Then inject into **every** PR body's `### Notes` section (REST PATCH, preserve everything else):
+   ```bash
+   BASE=$(gh pr view <num> --repo <repo> --json baseRefName -q .baseRefName)
+   gh pr list --repo <repo> --head "$BASE" --state all --json number,state,body
+   ```
+
+   Once the lower PR has merged, the base is the default branch, so also check whether the PR's body
+   says it is part of a stack.
+4. **The session or thread mentions a task** → use it only if it is for this same work. Read it first:
+   a thread can mention several tasks.
+5. **Otherwise** → create one.
+
+For 3 to 5, run the `asana-task` skill once per piece, with every PR URL in it, the task if you found
+one, and the Slack thread URL from "4. Slack thread link" if there is one. It creates the task, or brings the existing
+one up to date (its place, blank fields, status), and drafts a reply in the thread for the user to
+send. Tell it to skip its own PR-body patch, because the injection below covers it. The assignee is the
+user, who wrote the code.
+
+The task ends up `In Review` once its PR is open, unless it is already Done or the PR is a revert.
+
+Then inject the piece's own task into each of its PR bodies, under `### Notes` (REST PATCH, preserve
+everything else). A body that already links the right task needs nothing. Never replace or delete a
+task link someone else wrote: if a body links a task that you know is the wrong one, leave the text,
+don't report that PR as linked, and tell the user which PR it is, which task it links, and which one
+it should link. Otherwise add:
 
 ```
 Asana: [<exact task name>](<task permalink_url>)
 Slack: <slack thread URL>
 ```
 
-Verify with `gh pr view <num> --repo <repo> --json body` that both lines are present.
+Leave out the `Slack:` line when there is no thread. Keep exactly one `app.asana.com` link per body.
+Verify with `gh pr view <num> --repo <repo> --json body`.
 
 ### 6. Suggest reviewers (suggest — don't auto-request)
 
@@ -154,4 +186,5 @@ Full URLs on their own lines — no markdown-shortened links for PR/preview URLs
 
 - **PR already fully dressed** (has Asana + Slack lines, labels, assignee): verify each item instead of re-doing it; only fill gaps. This skill is idempotent — safe to run twice.
 - **Draft PR**: mark ready for review first (`gh api -X PATCH /repos/<repo>/pulls/<num>` won't do this — use `gh pr ready <num> --repo <repo>`), unless the user wants it kept draft; ask if unclear.
-- **User declines the Slack post**: skip Asana auto-creation too (it needs the thread), leave a `TODO` note in `### Notes`, and say what's missing.
+- **User declines the Slack post**: still file the Asana task, without a Slack URL, and leave out the `Slack:` line.
+- **Asana fails, isn't connected, or `asana-task` can't read its rules**: ship the PR without the link and say so. Filing never blocks a PR.
