@@ -68,7 +68,8 @@ Take these from the message, the args and the session:
 5. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open.
 6. **Create,** in the rules' order of calls. A standalone bug: `mcp__claude_ai_Asana__create_tasks` with
-   `project_id`, `section_id`, `name`, `html_notes`, `assignee` and `followers`, and no `parent`, then the
+   `project_id`, `section_id`, `name`, `html_notes`, `assignee` and `followers`. If its initiative has a
+   bug-fixes feature, set `parent` to it with `mcp__claude_ai_Asana__update_tasks`. Then the
    `custom_fields` call below. A task under a feature:
    - The feature, if it isn't on its board yet: `mcp__claude_ai_Asana__update_tasks` with
      `add_projects` (board and section), then `custom_fields`, as "The feature goes on the board" in

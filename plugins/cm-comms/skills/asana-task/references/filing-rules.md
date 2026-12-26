@@ -17,7 +17,8 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
 - **A feature** is a row. Its section tracks its progress.
 - **A task under a feature** is not a row: it shows nested under its feature. Added to the board as well,
   it would appear there twice. `Status` tracks its progress.
-- **A standalone bug** is a row, with no parent, so it can be ranked against the features. Both its
+- **A standalone bug** is a row, so it can be ranked against the features. It has no parent, except a
+  bug-fixes feature when its initiative has one (see "Pick the place"). Both its
   section and its `Status` track its progress.
 
 **Filing never blocks, pauses or fails a PR.** If Asana fails, ship without the task and say so.
@@ -37,7 +38,8 @@ board, a feature is a subtask of an initiative, and a task is a subtask of a fea
   - someone says a standalone bug blocks a release: make sure the feature is on its board, set the bug's
     parent to the feature, then take the bug off the board
   - a bug under a feature no longer blocks it: add it to the board, in the section that matches its
-    Status, then remove its parent
+    Status, then set its parent to the initiative's bug-fixes feature, or remove the parent if there is
+    none
 
   Then read the bug back, and restore any field value the move dropped.
 
@@ -102,7 +104,8 @@ links as they are, ship the PR, and ask which one is right.
 **On a match** (not a revert), use that task and create nothing. Then:
 
 - It has a parent: keep it, even for a bug that would now be standalone.
-- It has no parent: a bug or upkeep that blocks no release stays that way. One that does block a release
+- It has no parent: a bug or upkeep that blocks no release goes under its initiative's bug-fixes feature
+  if there is one, and otherwise stays that way. One that does block a release
   moves as "Hierarchy fix" says, and any other task goes under the right feature.
 - Leave it on the boards it is already on, unless it just moved under a feature it blocks. Add it to another only when it is a standalone bug that isn't
   on the board "Pick the board" gives.
@@ -132,7 +135,7 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
 | The bug or upkeep | Goes |
 |---|---|
 | Blocks the release of an open feature | Under that feature, like any other task |
-| Anything else, however serious | Standalone: no parent, on the board of the initiative it belongs to |
+| Anything else, however serious | Standalone: its own row on the board of the initiative it belongs to. Its parent is that initiative's bug-fixes feature if there is one, otherwise none |
 
 - **It blocks a release** when a feature isn't released yet and can't be until this is fixed. Either
   someone says so, or the bug breaks what that feature is adding. A cosmetic bug in unreleased work
@@ -148,7 +151,13 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
   initiative, wherever the fix lands. A security hole in a product stays with that
   product's initiative: a private onesheet that anyone can open is Onesheet's. Security & Reliability
   takes the security holes in no single product, such as login or infrastructure.
-- Never create or propose a feature just to hold bugs, such as "Small bugs & polish".
+- **A bug-fixes feature** is an open feature, under the bug's own initiative on Roadmap, whose title says
+  it holds that initiative's bugs in general, such as `Feature: Bug fixes` or `Feature: Bugs`. One about
+  a single area isn't, such as `Feature: Billing & API Authorisation Fixes`. Upkeep goes there only if
+  the title covers it too, such as "Bugs and maintenance". Several fit: use none, and say so.
+- It only groups the bugs on Roadmap. The bugs are the rows on the working board, so never add the
+  bug-fixes feature itself to a working board or move its section: each bug would show there twice.
+- Never create or propose a bug-fixes feature. When there is none, a standalone bug has no parent.
 
 **Everything else:**
 
@@ -247,8 +256,9 @@ memory or another board.
 **Order of calls, standalone bug:**
 
 1. Create it on its board, in the section that matches its Status, with its title, description and
-   assignee, and no parent.
-2. Set the fields.
+   assignee.
+2. If its initiative has a bug-fixes feature, set that as the parent. The bug stays on the board.
+3. Set the fields.
 
 **Order of calls, task under a feature.** It gets its fields from the board its feature is on, so the
 feature goes first:
@@ -274,6 +284,7 @@ when you are only changing a task's status, unless the task has no `Status` fiel
   someone says yes to adding it (see "A board missing standard fields").
 - A feature already on that board stays in the section it is in, with one exception: "A feature
   starts with its first task" (next).
+- A bug-fixes feature never goes on a board: skip all of this for it.
 - `Feature: Miscellaneous` goes on the Miscellaneous board, even when a task parked under it
   belongs to Flow. Add it to Backlog whatever the task's status, and never move it after that.
 - Say in the reply that you added it. If the call fails, say that instead: the task is still filed.
@@ -285,7 +296,7 @@ feature to In progress, without asking. Adding it to the same board again with t
 - This is the only move you make. People do the rest, such as Being reviewed: a feature can hold many
   tasks, so one task's progress doesn't say the whole feature is there.
 - Leave it alone when it is in any other section, when it is completed, when the board has no
-  In progress section, for `Feature: Miscellaneous`, and for a revert.
+  In progress section, for `Feature: Miscellaneous`, for a bug-fixes feature, and for a revert.
 - Move only its section. Its `Status` stays as it is.
 - Say in the reply that you moved it. If the call fails, say that instead, and carry on.
 
@@ -391,7 +402,7 @@ say which one.`
 Creating a feature is the exception: always confirm it first.
 
 Say in the reply, without asking: the task link, its feature and initiative, or for a standalone bug
-its board and initiative, why if it was a judgement call, the feature if you added it to a board, and anything left blank, such as a Planner
+its board, its initiative and its bug-fixes feature if it has one, why if it was a judgement call, the feature if you added it to a board, and anything left blank, such as a Planner
 who isn't in Asana.
 
 ## PRs that need no task
