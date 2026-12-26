@@ -103,10 +103,11 @@ links as they are, ship the PR, and ask which one is right.
 
 **On a match** (not a revert), use that task and create nothing. Then:
 
-- It has a parent: keep it, even for a bug that would now be standalone.
+- It is a standalone bug, with or without a bug-fixes feature as its parent, and it now blocks a
+  release: move it as "Hierarchy fix" says. This comes before the next two.
+- It has any other parent: keep it, even for a bug that would now be standalone.
 - It has no parent: a bug or upkeep that blocks no release goes under its initiative's bug-fixes feature
-  if there is one, and otherwise stays that way. One that does block a release
-  moves as "Hierarchy fix" says, and any other task goes under the right feature.
+  if there is one, and otherwise stays that way. Any other task goes under the right feature.
 - Leave it on the boards it is already on, unless it just moved under a feature it blocks. Add it to another only when it is a standalone bug that isn't
   on the board "Pick the board" gives.
 - Fill `Initiative`, `Planner`, `Slack URL`, assignee, and `Layer` and `Improvement/Feature` where it
@@ -257,7 +258,8 @@ memory or another board.
 
 1. Create it on its board, in the section that matches its Status, with its title, description and
    assignee.
-2. If its initiative has a bug-fixes feature, set that as the parent. The bug stays on the board.
+2. If its initiative has a bug-fixes feature, set that as the parent. The bug stays on the board. If
+   this fails or is refused, carry on with the fields and the PR link, and say it isn't grouped.
 3. Set the fields.
 
 **Order of calls, task under a feature.** It gets its fields from the board its feature is on, so the
