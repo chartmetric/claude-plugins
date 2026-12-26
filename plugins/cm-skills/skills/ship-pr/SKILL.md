@@ -100,7 +100,7 @@ to different features, are separate pieces. Then, for each piece, stop at the fi
 
 For 3 to 5, run the `asana-task` skill once per piece, with every PR URL in it, the task if you found
 one, and the Slack thread URL from "4. Slack thread link" if there is one. It creates the task, or brings the existing
-one up to date (parent, its feature's board, blank fields, status), and drafts a reply in the thread for the user to
+one up to date (its place, blank fields, status), and drafts a reply in the thread for the user to
 send. Tell it to skip its own PR-body patch, because the injection below covers it. The assignee is the
 user, who wrote the code.
 

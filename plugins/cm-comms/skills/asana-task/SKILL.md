@@ -1,9 +1,9 @@
 ---
 name: asana-task
 description: >-
-  File Asana task(s) under the right Chartmetric Roadmap feature, from the session, a PR, free
-  text, a Slack thread, or a GitHub issue. Checks for an existing task first, picks the feature
-  from the live Roadmap, makes sure it is on its board, prefixes the title (BE:/FE:/MCP:/PE:/…),
+  File Asana task(s) under the right Chartmetric Roadmap feature, or a bug on its product's board,
+  from the session, a PR, free text, a Slack thread, or a GitHub issue. Checks for an existing task
+  first, picks the place from the live Roadmap, prefixes the title (BE:/FE:/MCP:/PE:/…),
   fills Initiative, Planner, Status and Slack URL, and links the PR through its body. Also moves
   an existing task's status, and creates a feature or fixes a task's parent on request. Given a
   Slack URL, reads the thread, can split it into N tasks, and drafts a reply. Triggers -
@@ -17,7 +17,7 @@ description: >-
 ## First: read the rules
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/asana-task/references/filing-rules.md` in full before anything
-else. It holds the boards, fields, feature picking, duplicate checks, statuses, titles and
+else. It holds the boards, fields, where each task goes, duplicate checks, statuses, titles and
 descriptions, and Casper follows the same file. This skill covers only what is specific to an
 engineer's session. If the two disagree, the rules file wins.
 
@@ -57,14 +57,17 @@ Take these from the message, the args and the session:
 1. **Already filed?** Run the checks in the rules, before creating anything. On a match, use that
    task: update it as the rules say, its feature's board included, then go to step 6. A revert only
    adds a comment to it, and links it in the revert PR's body.
-2. **Pick the feature** from the live Roadmap, then check its open tasks for the same work.
-3. **Pick the feature's board** from the initiative the feature is under. The task itself goes on no
-   board. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
+2. **Pick the place** from the live Roadmap: under a feature, or standalone for a bug or upkeep that
+   blocks no release. Then check the open tasks there for the same work.
+3. **Pick the board** for the feature or the standalone bug. A task under a feature goes on no board
+   itself. Read the initiative's `html_notes` with `mcp__claude_ai_Asana__get_task`.
    To match by name, use `mcp__claude_ai_Asana__search_objects` (`resource_type: "project"`), then
    `mcp__claude_ai_Asana__get_project` for each candidate's fields.
 4. **Pick the status:** `Todo` for a request, `In progress` when the user is coding and asks for a
    task before the PR, `In Review` when the PR is open.
-5. **Create,** in the rules' order of calls:
+5. **Create,** in the rules' order of calls. A standalone bug: `mcp__claude_ai_Asana__create_tasks` with
+   `project_id`, `section_id`, `name`, `html_notes`, `assignee` and `followers`, and no `parent`, then the
+   `custom_fields` call below. A task under a feature:
    - The feature, if it isn't on its board yet: `mcp__claude_ai_Asana__update_tasks` with
      `add_projects` (board and section), then `custom_fields`, as "The feature goes on the board" in
      the rules says.
@@ -73,7 +76,7 @@ Take these from the message, the args and the session:
    - `mcp__claude_ai_Asana__update_tasks` with `custom_fields`, an object keyed by field ID. Get the
      option IDs from `mcp__claude_ai_Asana__get_project` with `opt_fields` set to
      `custom_field_settings.custom_field.name`, `….resource_subtype`, `….enum_options.name` and
-     `….enum_options.enabled`, on the feature's board.
+     `….enum_options.enabled`.
 6. **Link the PR,** if there is one, and **draft the Slack reply,** if there is a thread.
 7. **Report,** then ask the one question the rules call for, if any. If the board is missing standard
    fields, also ask permission to add them. After a yes, use `mcp__claude_ai_Asana__update_project`
@@ -168,8 +171,9 @@ include the message text so the user can paste it.
 Report in about 3-5 lines:
 
 - Task title, linked to `permalink_url`, and whether it is new or already existed
-- Its feature, the feature's initiative and board, and why if it was a judgement call. Say if you
-  added the feature to its board or moved it to In progress, or if the board didn't come from the initiative's `Board:` link
+- Its feature, or that it is a standalone bug, with the initiative and board, and why if it was a
+  judgement call. Say if you added the feature to its board or moved it to In progress, or if the board
+  didn't come from the initiative's `Board:` link
 - Assignee, Planner and Status, and any field left blank
 - Whether the PR body was patched, skipped (already linked: name the task), or failed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
@@ -179,17 +183,16 @@ Report in about 3-5 lines:
 > `/asana-task Weekly digest has no TikTok video-level data https://chartmetric.slack.com/archives/C0AJ1LU8ETT/p1776806127834209`
 
 → A request, so no assignee, `Todo`, and Planner = whoever reported it in the thread. The cause is
-in `melodi-worker`, so "AI: Flow weekly digest has no TikTok video-level data". Under
-`Feature: Answer Quality, Citations & Trust` (Flow v2), which goes on Flow Product first if it isn't
-there. Reply drafted.
+in `melodi-worker`, so "AI: Flow weekly digest has no TikTok video-level data". The digest is live and
+should have it, so this is a bug that blocks no release: standalone on Flow Product, in Backlog.
+Reply drafted.
 
 > `/asana-task https://github.com/chartmetric/chartmetric-api/pull/6871` (the user's PR)
 
-→ "BE: Fix 500 on YouTube/TikTok artist audience stats": no `hotfix(sns):`, no PR number. Upkeep of
-something long live, and no maintenance feature exists for it, so it goes under
-`Feature: Miscellaneous`, which is on the Miscellaneous board, `In Review`, assignee = me. Patches the PR
-body, checks that the PR was attached, and asks whether to create a maintenance
-feature.
+→ "BE: Fix 500 on YouTube/TikTok artist audience stats": no `hotfix(sns):`, no PR number. A bug in
+something long live, so it is standalone. Its initiative has no board of its own, so it goes on the
+Miscellaneous board, in Being reviewed, `In Review`, assignee = me. Patches the PR body and checks that
+the PR was attached.
 
 > `/asana-task Settings tab for the Casper console` (session in `casper`, no PR yet)
 
@@ -199,4 +202,4 @@ is on Casper Product. `In progress`, assignee and Planner = me.
 > `/asana-task create 2 tasks from https://chartmetric.slack.com/archives/C0AJ1LU8ETT/p1776806127834209?thread_ts=1776806100.000100 assignee Jay`
 
 → Parent ts `1776806100.000100` from `thread_ts`. Two tasks, one per distinct piece of work, each
-under its own feature, assignee = Jay. One reply draft lists both.
+in its own place, assignee = Jay. One reply draft lists both.
