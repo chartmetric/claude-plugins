@@ -126,6 +126,10 @@ an `app.asana.com` task URL**.
 **Never put the PR URL in the `PR Preview Link` custom field** — that
 field is for a deploy-preview URL, not the pull request.
 
+**Use the URL form "The PR body" in the rules gives.** A task under a feature is on no board, so its
+`permalink_url` has no `/project/` and the integration skips it: write
+`https://app.asana.com/0/0/<task id>/f`.
+
 When the task exists before the PR, put `Asana: [<task title>](<task url>)` in the body at creation
 and the Github PR section fills on its own. `/cm-skills:ship-pr` adds that line itself, so skip
 this section when it asks you to. When the **PR already exists**, patch it:
@@ -133,7 +137,7 @@ this section when it asks you to. When the **PR already exists**, patch it:
 ```bash
 # parse owner/repo/N from the PR URL
 gh api repos/<owner>/<repo>/pulls/<N> -q .body > /tmp/.../body.md   # scratchpad, not the repo
-# append:  \n\nAsana: [<task title>](<task permalink_url>)
+# append:  \n\nAsana: [<task title>](<task url, in the form above>)
 #          \nSlack: <slack thread URL>   # only if a Slack URL was given and isn't already in the body
 gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 ```
@@ -141,7 +145,8 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 - **Never `gh pr edit`** — it fails on some Chartmetric repos (deprecated projects-classic
   GraphQL). Always the `gh api ... -X PATCH` form above.
 - **If the PR body already contains an `app.asana.com` link**, do not touch the body. Report
-  which task it already points at and move on.
+  which task it already points at and move on. One exception: it is this task's short link with no
+  `/project/`, on the user's own PR. Change only that URL to the form above.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
 - **After patching, check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"

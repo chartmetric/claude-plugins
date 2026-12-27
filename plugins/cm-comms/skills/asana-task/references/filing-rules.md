@@ -399,6 +399,15 @@ Link labels describe the target. Never use a bare "PR #97".
 `Asana: [<task title>](<task URL>)`. Asana attaches the PR to every task linked there, so don't
 list related tasks in it. A revert PR links the original PR's task.
 
+**The URL in that line** decides whether Asana attaches the PR to the task:
+
+- The task's `permalink_url` has `/project/` in it: use it as it is.
+- It doesn't, because the task is on no board, like every task under a feature: write
+  `https://app.asana.com/0/0/<task id>/f` instead. It opens the same task. Asana's GitHub job skips the
+  short `/1/<workspace>/task/<task id>` form and still reports success.
+- The PR already links the right task by the short form: change only the URL, if the PR is yours or the
+  user's.
+
 ## When to ask
 
 File first and ask after. Ask one question, with a recommended answer. No answer means the task
