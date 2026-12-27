@@ -121,6 +121,10 @@ Slack: <slack thread URL>
 `<task url>` is always `https://app.asana.com/0/0/<task id>/f`. Don't use the `permalink_url` a tool
 returns: Asana may not attach the PR to the task.
 
+Asana can't attach a PR while it conflicts with its base branch (`gh pr view <num> --repo <repo> --json
+mergeable` says `CONFLICTING`). Add the line anyway and tell the user. Pushing the fix isn't enough:
+once GitHub shows no conflicts, make a small change to the PR's description to start the job.
+
 Leave out the `Slack:` line when there is no thread. Keep exactly one `app.asana.com` link per body.
 Verify with `gh pr view <num> --repo <repo> --json body`.
 

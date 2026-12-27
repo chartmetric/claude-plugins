@@ -409,6 +409,12 @@ the `permalink_url` Asana returns:
 If the PR already links the right task by the short form, change only the URL, and only when the PR is
 yours or the user's. Leave any other link to the right task as it is.
 
+**A PR that conflicts with its base branch** can't be attached yet: GitHub doesn't run the job on it.
+Add the link anyway, and say the PR gets attached only once the conflicts are fixed. The push that
+fixes them doesn't start the job, which runs only when a PR is opened, reopened or edited. So once
+GitHub shows no conflicts, make a small change to the PR's description
+(an extra blank line is enough), then check the attachment.
+
 ## When to ask
 
 File first and ask after. Ask one question, with a recommended answer. No answer means the task

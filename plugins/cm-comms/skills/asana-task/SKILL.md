@@ -148,7 +148,10 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
   `/1/<workspace>/task/<task id>` link, on the user's own PR. Change only that URL to the form above.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
-- **After patching, check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
+- **After patching, check for conflicts:** `gh pr view <N> -R <owner>/<repo> --json mergeable`. Run it
+  again if it says `UNKNOWN`. `CONFLICTING` means the PR can't be attached yet, so skip the check below
+  and say what the rules say about a PR with conflicts. Don't fix the conflicts unless the user asks.
+- **No conflicts: check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
   workflow that also runs when a PR body is edited, usually within half a minute. Wait 30 seconds
   and read the task's attachments (`mcp__claude_ai_Asana__get_attachments`). Not there: wait another
   minute and read them once more. Still not there: say it isn't attached yet, and that "Add GitHub
@@ -181,7 +184,8 @@ Report in about 3-5 lines:
   judgement call. Say if you added the feature to its board or moved it to In progress, or if the board
   didn't come from the initiative's `Board:` link
 - Assignee, Planner and Status, and any field left blank
-- Whether the PR body was patched, skipped (already linked: name the task), or failed
+- Whether the PR body was patched, skipped (already linked: name the task), or failed, and whether the
+  PR is attached. If conflicts stop that, say what to do once they are fixed
 - Whether the Slack reply draft was created (with `channel_link`), skipped, or failed
 
 ## Examples
