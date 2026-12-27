@@ -107,9 +107,9 @@ user, who wrote the code.
 The task ends up `In Review` once its PR is open, unless it is already Done or the PR is a revert.
 
 Then inject the piece's own task into each of its PR bodies, under `### Notes` (REST PATCH, preserve
-everything else). A body that already links the right task needs nothing, unless it uses the short
-`/1/<workspace>/task/<task id>` form: then change only the URL. Never replace or delete a
-task link someone else wrote: if a body links a task that you know is the wrong one, leave the text,
+everything else). A body that already links the right task needs no new line. If it uses the short
+`/1/<workspace>/task/<task id>` form and the PR is the user's, change only the URL. Never
+replace or delete a task link someone else wrote: if a body links a task that you know is the wrong one, leave the text,
 don't report that PR as linked, and tell the user which PR it is, which task it links, and which one
 it should link. Otherwise add:
 
@@ -121,12 +121,12 @@ Slack: <slack thread URL>
 `<task url>` is always `https://app.asana.com/0/0/<task id>/f`. Don't use the `permalink_url` a tool
 returns: Asana may not attach the PR to the task.
 
-Asana can't attach a PR while it conflicts with its base branch (`gh pr view <num> --repo <repo> --json
-mergeable` says `CONFLICTING`). Add the line anyway and tell the user. Pushing the fix isn't enough:
-once GitHub shows no conflicts, make a small change to the PR's description to start the job.
-
 Leave out the `Slack:` line when there is no thread. Keep exactly one `app.asana.com` link per body.
 Verify with `gh pr view <num> --repo <repo> --json body`.
+
+Then, for every PR that links its task, new line or not, do the two checks at the end of "Linking a PR"
+in the `asana-task` skill: conflicts first, then whether Asana attached the PR. Tell the user about any
+PR that isn't attached and what to do about it.
 
 ### 6. Suggest reviewers (suggest — don't auto-request)
 

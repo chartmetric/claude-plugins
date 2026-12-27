@@ -412,8 +412,10 @@ yours or the user's. Leave any other link to the right task as it is.
 **A PR that conflicts with its base branch** can't be attached yet: GitHub doesn't run the job on it.
 Add the link anyway, and say the PR gets attached only once the conflicts are fixed. The push that
 fixes them doesn't start the job, which runs only when a PR is opened, reopened or edited. So once
-GitHub shows no conflicts, make a small change to the PR's description
-(an extra blank line is enough), then check the attachment.
+GitHub shows no conflicts, and not while it is still working that out, change a few words in the PR's
+description, keep the link, and check the attachment. A blank line at the end isn't enough: it can be
+stripped. Do this only when the PR is yours or the user's. On someone else's, tell the user what is
+needed.
 
 ## When to ask
 

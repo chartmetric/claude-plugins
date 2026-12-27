@@ -143,14 +143,18 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 
 - **Never `gh pr edit`** — it fails on some Chartmetric repos (deprecated projects-classic
   GraphQL). Always the `gh api ... -X PATCH` form above.
-- **If the PR body already contains an `app.asana.com` link**, do not touch the body. Report
-  which task it already points at and move on. One exception: it is this task's short
-  `/1/<workspace>/task/<task id>` link, on the user's own PR. Change only that URL to the form above.
+- **If the PR body already contains an `app.asana.com` link**, do not touch the body, and report
+  which task it already points at. Two exceptions, when it links this task and the PR is the user's:
+  - It is the short `/1/<workspace>/task/<task id>` link: change only that URL to the form above.
+  - The checks below find no conflicts and no attachment, for example because conflicts were fixed since,
+    and the repo has the attachment workflow: change a few words in the body to start it, as the rules
+    say, then check once more.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
-- **After patching, check for conflicts:** `gh pr view <N> -R <owner>/<repo> --json mergeable`. Run it
-  again if it says `UNKNOWN`. `CONFLICTING` means the PR can't be attached yet, so skip the check below
-  and say what the rules say about a PR with conflicts. Don't fix the conflicts unless the user asks.
+- **Once the body links this task, whether or not you patched it, check for conflicts:**
+  `gh pr view <N> -R <owner>/<repo> --json mergeable`. Run it again if it says `UNKNOWN`. `CONFLICTING`
+  means the PR can't be attached yet, so skip the check below and say what the rules say about a PR with
+  conflicts. Don't fix the conflicts unless the user asks.
 - **No conflicts: check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
   workflow that also runs when a PR body is edited, usually within half a minute. Wait 30 seconds
   and read the task's attachments (`mcp__claude_ai_Asana__get_attachments`). Not there: wait another
