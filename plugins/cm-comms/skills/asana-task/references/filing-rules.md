@@ -132,9 +132,9 @@ initiative's tasks, walk initiative → features → tasks, and read its board f
 ## Pick the place
 
 Read Roadmap (`1221039028131165`) live every time: its top-level tasks are the initiatives, and
-their subtasks are the features. Never use a saved list. Skip completed features and
-`Initiative: Security phase 1`, which is an incident tracker. A list of subtasks doesn't show which
-are completed unless you ask for it, so check the feature or task you are about to use.
+their subtasks are the features. Never use a saved list. Skip completed features. A list of
+subtasks doesn't show which are completed unless you ask for it, so check the feature or task you are
+about to use.
 
 A task under a feature goes directly under it, even where older tasks are nested deeper.
 
