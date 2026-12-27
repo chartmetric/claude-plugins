@@ -224,9 +224,8 @@ it, and that the right line should replace it.
 `Initiative: Miscellaneous` always uses the Miscellaneous board: skip the steps, and don't ask for a
 link.
 
-A standalone security hole in no single product always goes on the board named "Security vulnerabilities
-board", even once `Initiative: Security phase 1` is completed: skip the steps, and find it by that name.
-If you can't find it, use the steps.
+A standalone security hole in no single product always goes on the Security vulnerabilities board
+(`1221304459846521`), even once `Initiative: Security phase 1` is completed: skip the steps.
 
 Never stop to ask which board to use, and never add the `Board:` line yourself: a person does that.
 
