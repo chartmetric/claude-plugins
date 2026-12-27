@@ -157,17 +157,19 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 
 Do this for every PR whose body links this task, whether or not you added the line:
 
-1. **Conflicts.** Run `gh pr view <N> -R <owner>/<repo> --json mergeable`. `UNKNOWN`: run it again, at most
-   3 times, 10 seconds apart, then carry on. `CONFLICTING`: stop here, and say what the rules say about a
-   PR with conflicts. Don't fix the conflicts unless the user asks.
+1. **Already there?** Read the task's attachments (`mcp__claude_ai_Asana__get_attachments`). The PR is
+   there, whoever added it: done.
 2. **The workflow.** Most code repos have a "Create Asana PR Attachment" workflow
-   (`.github/workflows/*asana-attachment*`). A repo without one, such as `claude-plugins`, goes to step 5.
-3. **The attachment.** If you just edited the body, wait 30 seconds. Read the task's attachments
-   (`mcp__claude_ai_Asana__get_attachments`). Not there after an edit: wait another minute and read them
-   once more. There: done.
-4. **One retry.** Not there, you haven't edited the body, and the PR is the user's: the conflicts may
-   have been fixed since the link was added. Change a few words in the body to start the workflow, as the
-   rules say, and do step 3 once more.
+   (`.github/workflows/*asana-attachment*`), which runs when a PR is opened, reopened or edited. A repo
+   without one, such as `claude-plugins`, goes to step 5.
+3. **Conflicts.** Run `gh pr view <N> -R <owner>/<repo> --json mergeable`. `UNKNOWN`: run it again, at most
+   3 times, 10 seconds apart. Still `UNKNOWN`: stop here, and say the PR isn't attached and GitHub hasn't
+   said whether it has conflicts. `CONFLICTING`: stop here, and say what the rules say about a PR with
+   conflicts. Don't fix the conflicts unless the user asks.
+4. **Start it, once.** If you haven't edited the body and the PR is the user's, change a few words in it,
+   as the rules say: the conflicts may have been fixed since the link was added. After any edit, yours
+   just now or the added line, wait 30 seconds and read the attachments. Not there: wait another minute
+   and read them once more.
 5. **By hand.** Still not there: say it isn't attached, and that "Add GitHub pull request" on the task in
    Asana does it by hand.
 
