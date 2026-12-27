@@ -160,8 +160,9 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
 - **The initiative it belongs to** is the one whose title or description, or a feature's, covers the thing
   that is broken. None does: `Initiative: Miscellaneous`. A bug someone hit in Flow belongs to Flow's
   initiative, wherever the fix lands. A security hole in a product stays with that
-  product's initiative: a private onesheet that anyone can open is Onesheet's. Security & Reliability
-  takes the security holes in no single product, such as login or infrastructure.
+  product's initiative: a private onesheet that anyone can open is Onesheet's. One in no single product,
+  such as login or infrastructure, belongs to `Initiative: Security phase 1`, however urgent it is, and
+  not to Security & Reliability. If phase 1 is completed or gone, it belongs to Security & Reliability.
 - **A bug-fixes feature** is an open feature, under the bug's own initiative on Roadmap, whose title says
   it holds that initiative's bugs in general, such as `Feature: Bug fixes` or `Feature: Bugs`. One about
   a single area isn't, such as `Feature: Billing & API Authorisation Fixes`. Upkeep goes there only if
