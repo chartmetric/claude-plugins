@@ -107,8 +107,8 @@ user, who wrote the code.
 The task ends up `In Review` once its PR is open, unless it is already Done or the PR is a revert.
 
 Then inject the piece's own task into each of its PR bodies, under `### Notes` (REST PATCH, preserve
-everything else). A body that already links the right task needs nothing, unless the URL has no
-`/project/` and isn't in the `/0/0/` form below: then change only the URL. Never replace or delete a
+everything else). A body that already links the right task needs nothing, unless it uses the short
+`/1/<workspace>/task/<task id>` form: then change only the URL. Never replace or delete a
 task link someone else wrote: if a body links a task that you know is the wrong one, leave the text,
 don't report that PR as linked, and tell the user which PR it is, which task it links, and which one
 it should link. Otherwise add:
@@ -118,9 +118,8 @@ Asana: [<exact task name>](<task url>)
 Slack: <slack thread URL>
 ```
 
-`<task url>` is the task's `permalink_url` when that has `/project/` in it. A task under a feature is on
-no board, so its link doesn't, and Asana won't attach the PR to it: write
-`https://app.asana.com/0/0/<task id>/f` instead.
+`<task url>` is always `https://app.asana.com/0/0/<task id>/f`. Don't use the `permalink_url` a tool
+returns: Asana may not attach the PR to the task.
 
 Leave out the `Slack:` line when there is no thread. Keep exactly one `app.asana.com` link per body.
 Verify with `gh pr view <num> --repo <repo> --json body`.

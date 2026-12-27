@@ -126,9 +126,8 @@ an `app.asana.com` task URL**.
 **Never put the PR URL in the `PR Preview Link` custom field** — that
 field is for a deploy-preview URL, not the pull request.
 
-**Use the URL form "The PR body" in the rules gives.** A task under a feature is on no board, so its
-`permalink_url` has no `/project/` and the integration skips it: write
-`https://app.asana.com/0/0/<task id>/f`.
+**The task URL is always `https://app.asana.com/0/0/<task id>/f`**, here, in the Slack reply and in your
+report. Don't use the `permalink_url` a tool returns: "The PR body" in the rules says why.
 
 When the task exists before the PR, put `Asana: [<task title>](<task url>)` in the body at creation
 and the Github PR section fills on its own. `/cm-skills:ship-pr` adds that line itself, so skip
@@ -145,8 +144,8 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 - **Never `gh pr edit`** — it fails on some Chartmetric repos (deprecated projects-classic
   GraphQL). Always the `gh api ... -X PATCH` form above.
 - **If the PR body already contains an `app.asana.com` link**, do not touch the body. Report
-  which task it already points at and move on. One exception: it is this task's short link with no
-  `/project/`, on the user's own PR. Change only that URL to the form above.
+  which task it already points at and move on. One exception: it is this task's short
+  `/1/<workspace>/task/<task id>` link, on the user's own PR. Change only that URL to the form above.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
 - Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
 - **After patching, check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
@@ -167,18 +166,17 @@ never `slack_send_message`. The user reviews and sends it.
 
 ```
 Created Asana task(s):
-• <Short title>: <permalink_url> (under <Feature>, <Initiative>; for a standalone bug: on <Board>, <Initiative>)
+• <Short title>: <task URL> (under <Feature>, <Initiative>; for a standalone bug: on <Board>, <Initiative>)
 ```
 
-For a match, start with "Already tracked in Asana:" instead. Use `permalink_url` from the tool's
-response, not a hand-built URL. If the draft fails (e.g. `draft_already_exists`), report it and
+For a match, start with "Already tracked in Asana:" instead. If the draft fails (e.g. `draft_already_exists`), report it and
 include the message text so the user can paste it.
 
 ## Output
 
 Report in about 3-5 lines:
 
-- Task title, linked to `permalink_url`, and whether it is new or already existed
+- Task title, linked to the task URL, and whether it is new or already existed
 - Its feature, or that it is a standalone bug, with the initiative and board, and why if it was a
   judgement call. Say if you added the feature to its board or moved it to In progress, or if the board
   didn't come from the initiative's `Board:` link
