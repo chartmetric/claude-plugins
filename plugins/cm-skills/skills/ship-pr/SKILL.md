@@ -124,9 +124,8 @@ returns: Asana may not attach the PR to the task.
 Leave out the `Slack:` line when there is no thread. Keep exactly one `app.asana.com` link per body.
 Verify with `gh pr view <num> --repo <repo> --json body`.
 
-Then, for every PR that links its task, new line or not, do the two checks at the end of "Linking a PR"
-in the `asana-task` skill: conflicts first, then whether Asana attached the PR. Tell the user about any
-PR that isn't attached and what to do about it.
+Then, for every PR that links its task, new line or not, follow "Check that the PR is attached" in the
+`asana-task` skill, all five steps. Tell the user about any PR that isn't attached and what to do about it.
 
 ### 6. Suggest reviewers (suggest — don't auto-request)
 

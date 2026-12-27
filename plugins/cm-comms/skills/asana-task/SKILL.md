@@ -143,27 +143,33 @@ gh api repos/<owner>/<repo>/pulls/<N> -X PATCH -F body=@/tmp/.../body.md
 
 - **Never `gh pr edit`** — it fails on some Chartmetric repos (deprecated projects-classic
   GraphQL). Always the `gh api ... -X PATCH` form above.
-- **If the PR body already contains an `app.asana.com` link**, do not touch the body, and report
-  which task it already points at. Two exceptions, when it links this task and the PR is the user's:
-  - It is the short `/1/<workspace>/task/<task id>` link: change only that URL to the form above.
-  - The checks below find no conflicts and no attachment, for example because conflicts were fixed since,
-    and the repo has the attachment workflow: change a few words in the body to start it, as the rules
-    say, then check once more.
+- **If the PR body already contains an `app.asana.com` link**, add nothing, and report which task it
+  points at. If that is this task, by its short `/1/<workspace>/task/<task id>` link, and the PR is the
+  user's, change only that URL to the form above.
 - If the `gh api` PATCH fails, report it; the task itself is already created and correct.
-- Preserve the existing body exactly; only append. Do not reformat or re-wrap it.
-- **Once the body links this task, whether or not you patched it, check for conflicts:**
-  `gh pr view <N> -R <owner>/<repo> --json mergeable`. Run it again if it says `UNKNOWN`. `CONFLICTING`
-  means the PR can't be attached yet, so skip the check below and say what the rules say about a PR with
-  conflicts. Don't fix the conflicts unless the user asks.
-- **No conflicts: check that the PR was attached.** Most code repos have a "Create Asana PR Attachment"
-  workflow that also runs when a PR body is edited, usually within half a minute. Wait 30 seconds
-  and read the task's attachments (`mcp__claude_ai_Asana__get_attachments`). Not there: wait another
-  minute and read them once more. Still not there: say it isn't attached yet, and that "Add GitHub
-  pull request" in Asana does it by hand. Repos without the workflow, such as `claude-plugins`, always
-  need that.
+- When you add the line, preserve the existing body exactly and only append. Do not reformat or re-wrap
+  it. The only other edits allowed are the URL change above and step 4 below.
 - **Exactly one `app.asana.com` URL in the PR body.** The integration attaches the PR to every
   task URL it finds, so listing follow-up tasks under "Relevant Links → Other" silently links
   the PR to work it does not implement. With N tasks, each PR gets only the task it implements.
+
+### Check that the PR is attached
+
+Do this for every PR whose body links this task, whether or not you added the line:
+
+1. **Conflicts.** Run `gh pr view <N> -R <owner>/<repo> --json mergeable`. `UNKNOWN`: run it again, at most
+   3 times, 10 seconds apart, then carry on. `CONFLICTING`: stop here, and say what the rules say about a
+   PR with conflicts. Don't fix the conflicts unless the user asks.
+2. **The workflow.** Most code repos have a "Create Asana PR Attachment" workflow
+   (`.github/workflows/*asana-attachment*`). A repo without one, such as `claude-plugins`, goes to step 5.
+3. **The attachment.** If you just edited the body, wait 30 seconds. Read the task's attachments
+   (`mcp__claude_ai_Asana__get_attachments`). Not there after an edit: wait another minute and read them
+   once more. There: done.
+4. **One retry.** Not there, you haven't edited the body, and the PR is the user's: the conflicts may
+   have been fixed since the link was added. Change a few words in the body to start the workflow, as the
+   rules say, and do step 3 once more.
+5. **By hand.** Still not there: say it isn't attached, and that "Add GitHub pull request" on the task in
+   Asana does it by hand.
 
 ## Replying in the Slack thread
 
