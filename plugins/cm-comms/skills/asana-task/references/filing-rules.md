@@ -162,7 +162,8 @@ cleanup its description lists, isn't upkeep: it is one of that feature's tasks.
   initiative, wherever the fix lands. A security hole in a product stays with that
   product's initiative: a private onesheet that anyone can open is Onesheet's. One in no single product,
   such as login or infrastructure, belongs to `Initiative: Security phase 1`, however urgent it is, and
-  not to Security & Reliability. If phase 1 is completed or gone, it belongs to Security & Reliability.
+  not to Security & Reliability. If phase 1 is completed or gone, its initiative is Security &
+  Reliability, but it still goes on the Security vulnerabilities board (see "Pick the board").
 - **A bug-fixes feature** is an open feature, under the bug's own initiative on Roadmap, whose title says
   it holds that initiative's bugs in general, such as `Feature: Bug fixes` or `Feature: Bugs`. One about
   a single area isn't, such as `Feature: Billing & API Authorisation Fixes`. Upkeep goes there only if
@@ -222,6 +223,10 @@ it, and that the right line should replace it.
 
 `Initiative: Miscellaneous` always uses the Miscellaneous board: skip the steps, and don't ask for a
 link.
+
+A standalone security hole in no single product always goes on the board named "Security vulnerabilities
+board", even once `Initiative: Security phase 1` is completed: skip the steps, and find it by that name.
+If you can't find it, use the steps.
 
 Never stop to ask which board to use, and never add the `Board:` line yourself: a person does that.
 
